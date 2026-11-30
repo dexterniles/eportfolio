@@ -1,7 +1,7 @@
 # How to add work to the e-Portfolio
 
-> **Quickest way:** drop files in the matching [`inbox/`](inbox/README.md) folder (`models/`, `drawings/`,
-> `code/`, `images/`, `documents/`) and ask Claude to process the inbox. The steps below are the
+> **Quickest way:** drop files in the matching [`inbox/`](../inbox/README.md) folder (`models/`, `drawings/`,
+> `code/`, `images/`, `documents/`) and ask your coding agent to process the inbox. The steps below are the
 > manual route.
 
 Each project is one Markdown file in `src/content/projects/<course>/<section>/`.
@@ -9,9 +9,9 @@ The file name becomes the URL: `src/content/projects/cad111/models/gear.md` → 
 
 ## 1. Copy the template
 
-Copy [`templates/project.md`](templates/project.md) into the right folder, for example
+Copy [`templates/project.md`](../templates/project.md) into the right folder, for example
 `src/content/projects/cad111/models/spur-gear.md` (create the folder if it doesn't exist yet), then fill it in.
-It includes suggested headings for each section.
+It includes the full front-matter options and suggested headings for each section.
 
 After adding a new file or folder, restart the dev server (`npx astro dev stop`, then `npx astro dev --background`
 or `npm run dev`) so the page shows up.
@@ -19,46 +19,28 @@ or `npm run dev`) so the page shows up.
 ## 2. Fill in the front matter
 
 Title CAD111 parts with their part number and **official name** from
-[`src/data/part-numbers.ts`](src/data/part-numbers.ts) (the course's part number list), e.g. `A1003 · Pinion Shaft`.
-Projects without a part number (the oven rack, the light switch cover) just use their name.
+[`src/data/part-numbers.ts`](../src/data/part-numbers.ts) (the course's part number list), e.g.
+`A1003 · Pinion Shaft`. Projects without a part number (the oven rack, the light switch cover) just use their name.
+Every image needs `coverAlt` or `alt` text describing it for visitors using screen readers.
 
-```yaml
----
-title: Spur Gear
-course: cad111
-section: models          # a section slug from src/data/courses.ts (e.g. models, drawings, c-projects)
-group: practice          # CAD111 models: which group heading it goes under (see below)
-summary: One or two sentences shown on the card and at the top of the page.
-software: SolidWorks     # optional, defaults to the course's software
-model: /models/spur-gear.glb        # optional 3D model (see step 3)
-pdf: /drawings/spur-gear.pdf        # optional drawing PDF (see step 4)
-cover: ./images/spur-gear.png       # optional card/header image, path relative to this .md file
-coverAlt: Rendered spur gear with 24 teeth
-gallery:                            # optional extra images
-  - src: ./images/gear-sketch.png
-    alt: Fully defined sketch of the gear profile
-code:                               # optional source files for code projects, shown in tabs
-  dir: /code/cis158/uppercase       #   a folder under public/
-  files: [main.c, Makefile]         #   the files to show, in tab order
-order: 3                 # position within the section (lower comes first)
----
+The collection schema is defined in [`src/content.config.ts`](../src/content.config.ts). Key fields:
 
-Write-up goes here in Markdown. Use `## Headings`, lists, **bold**, tables, and links.
-```
+- `course` / `section`: must match a slug in [`src/data/courses.ts`](../src/data/courses.ts).
+- `group`: for CAD111 `models`, set one of `arbor-press`, `c-clamp`, `vise`, `corkscrew`, `practice`,
+  `reverse-engineering`, or `tutorials` (a typo stops the build with the list of valid names). A model without
+  `group:` sorts last under "Other". `order` sets its place inside the group, and Previous/Next steps through that
+  group. To add a group, add it to that section's `groups` list in `src/data/courses.ts`.
+- `model` / `pdf` / `code`: paths under `public/` (e.g. `/models/spur-gear.glb`, `/drawings/spur-gear.pdf`,
+  or `{ dir: '/code/cis158/uppercase', files: ['main.c', 'Makefile'] }`).
+- `cover` / `gallery`: paths relative to the Markdown file (e.g. `./images/spur-gear.png`).
 
-Every image needs `alt` text describing it, for visitors using screen readers.
+## 3. Add a 3D model (`.glb`)
 
-**Groups.** CAD111 Models is split into groups on the course page: `arbor-press`, `c-clamp`, `vise`, `corkscrew`,
-`practice`, `reverse-engineering`, and `tutorials`. Set `group:` to one of them (a typo stops the build with the list
-of valid names); a model without one is listed last under "Other". `order` then sets its place inside the group, and
-Previous/Next on the project page steps through that group. To add a group (say, for a new assembly) or split up
-another long section, add it to that section's `groups` list in `src/data/courses.ts`.
+The viewer needs a `.glb` file in `public/models/`. Keep models under ~10 MB so they load quickly on phones.
 
-## 3. Add a 3D model (.glb)
+### Single parts (STL → GLB)
 
-The viewer needs a `.glb` file in `public/models/`. The dependable route from either program is **STL → GLB**:
-
-### SolidWorks
+#### SolidWorks
 1. Open the part or assembly.
 2. **File → Save As**, set *Save as type* to **STL (\*.stl)**, then click **Options…**
    - Output as: **Binary**
@@ -68,10 +50,10 @@ The viewer needs a `.glb` file in `public/models/`. The dependable route from ei
    ```sh
    npm run stl2glb -- ~/Desktop/Bracket.STL public/models/bracket.glb "#b8c0cc"
    ```
-   The last value is the model's color (any hex color, optional). The model is compressed for the
+   The last value is the model's color (any hex color, optional). The model is meshopt-compressed for the
    web automatically (about 75% smaller with no visible difference).
 
-### Fusion 360
+#### Fusion 360
 1. In the browser tree, right-click the body or component → **Save As Mesh** (or **File → Export** and choose STL).
 2. Format **STL (Binary)**, Refinement **High**.
 3. Convert it the same way:
@@ -82,8 +64,6 @@ The viewer needs a `.glb` file in `public/models/`. The dependable route from ei
 
 **Tip:** for a single part, STL is all you need. For assemblies, use STEP instead (next section): an STL merges every
 part into one mesh, so the site can't color or explode them.
-
-Keep models under ~10 MB so they load quickly on phones.
 
 ### Assemblies (STEP → exploded, multi-color model)
 
@@ -99,8 +79,9 @@ Keep models under ~10 MB so they load quickly on phones.
    as its own single-part model (`public/models/a1003.glb`, …), so you don't have to export each part separately.
    Parts that already have a model are skipped (`--force` overwrites), and each part's size is printed for its
    spec table. Leave out parts you didn't model with `--skip A1001` (the arbor press frame was supplied by the
-   instructor; credit supplied parts in the assembly's `labels:` instead of giving them a page). Then give each new part a page in `models/` (title `A1003 · Pinion`, spec table with an Assembly
-   row linking back) and run `npm run covers`.
+   instructor; credit supplied parts in the assembly's `labels:` instead of giving them a page). Then give each new
+   part a page in `models/` (title `A1003 · Pinion Shaft`, spec table with an Assembly row linking back) and run
+   `npm run covers`.
 3. Make the page in `src/content/projects/<course>/assemblies/` with `model:` pointing at the file. The viewer adds an
    **Explode** button (and the **E** key), dashed explode lines, and a color key that links each part to its page.
 4. Optional front matter:
@@ -146,7 +127,7 @@ SolidWorks terms written `*Extruded Boss/Base*` so they show highlighted.
 
 The page needs at least 3 published groups with 3 or more projects each (the build stops otherwise); other groups
 can be smaller. Set `draft: true` on a group that isn't ready and it only shows on the dev server. Competency and
-outcome wording lives in `src/data/competencies.ts`.
+outcome wording lives in [`src/data/competencies.ts`](../src/data/competencies.ts).
 
 A project in a group automatically shows a "Featured in" link back to the Portfolio page.
 
@@ -160,6 +141,7 @@ git add -A && git commit -m "Add spur gear" && git push   # Vercel deploys autom
 
 ## Personal info, résumé, and courses
 
-- Name, tagline, intro, tools list, emails, LinkedIn, résumé: `src/site.config.ts`
+- Name, tagline, intro, tools list, emails, LinkedIn, résumé: [`src/site.config.ts`](../src/site.config.ts)
   (for the résumé, put the PDF at `public/resume.pdf` and set `resume: '/resume.pdf'`)
-- Add a course or section: `src/data/courses.ts`, then create a matching folder under `src/content/projects/`
+- Add a course or section: [`src/data/courses.ts`](../src/data/courses.ts), then create a matching folder under
+  `src/content/projects/`

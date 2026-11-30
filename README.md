@@ -31,6 +31,6 @@ Personal engineering e-Portfolio for my coursework at Bristol Community College 
 
 ## Docs
 
-- [HOW-TO-ADD-WORK.md](HOW-TO-ADD-WORK.md): adding models, drawings, and other work
+- [docs/adding-work.md](docs/adding-work.md): adding models, drawings, and other work
 - [inbox/README.md](inbox/README.md): the drop-off folders for new files
-- [IMPROVEMENTS.md](IMPROVEMENTS.md): what's still to do
+- [docs/improvements.md](docs/improvements.md): what's still to do

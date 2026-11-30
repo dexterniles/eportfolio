@@ -1,9 +1,9 @@
 # Inbox
 
-Drop new content here, then ask Claude to "process the inbox" (or say which folder).
+Drop new content here, then ask your coding agent to "process the inbox" (or say which folder).
 Each file gets checked, converted if needed, moved to its permanent home in the repo,
-and given a project page. Nothing in these folders is committed or published; only
-this README and the empty folders are tracked by Git.
+and given a project page (see [docs/adding-work.md](../docs/adding-work.md) for the manual route).
+Nothing in these folders is committed or published; only this README and the empty folders are tracked by Git.
 
 | Folder | Drop here | Where it ends up |
 | --- | --- | --- |

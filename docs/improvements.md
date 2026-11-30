@@ -47,9 +47,9 @@ Assemblies must show exploded and collapsed views. Still open:
 
 ## Tabled
 
-- **Terminal covers and the C sample-run recorder** (`npm run transcript`). Rebuild them if new C
-  projects come up; compiling them on this PC needs gcc and make (WSL). The current C project header
-  images are 1200 px wide and slightly soft on 2×+ displays, and sharper ones need this tool.
+- **Terminal covers and C sample-run captures.** Rebuild them if new C projects come up; compiling
+  C code on this PC needs `gcc` and `make` (WSL). The current C project header images are 1200 px
+  wide and slightly soft on 2×+ displays.
 - **three.js r187** (held back Nov 9): Context7's docs only go to r186, and three.js can break
   APIs in any release, so upgrade with the r187 migration notes.
 - **TypeScript 7** (held back Nov 9): a new major version; confirm `@astrojs/check` and Astro's
