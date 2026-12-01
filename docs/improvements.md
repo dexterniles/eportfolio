@@ -10,8 +10,9 @@ the Git history (`git log`).
       `A1000` in the hero + Résumé button + 4 discipline flagship cards; Portfolio curates 11 projects across 4
       categories; CAD111/CIS158 put assemblies, drawings, and final project first, compact sub-assembly parts,
       and move outcomes & competencies to the bottom of the course page.
-- [ ] **Syllabi outcomes for remaining courses.** Drop course syllabi in `inbox/documents/` and populate
-      `outcomes` for CIS158, ENG215, MTH215, PHY211, MTH214, and CHM113 in `src/data/courses.ts`.
+- [x] **Syllabi outcomes for remaining courses** *(Dec 1, 2026)*: Extracted course outcomes and Gen. Ed.
+      competencies from all seven Bristol syllabi into `src/data/courses.ts` (rendered at the bottom of
+      each course page).
 - [ ] **Waiting on exports:** the metric drawing template, and other special models
       (configurations, design tables).
 - [ ] **Template fixes in SolidWorks** (from the Nov 23 upload), then re-export the PDFs to the inbox:

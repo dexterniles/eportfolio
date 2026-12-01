@@ -2,7 +2,9 @@
 // courses without sections are "outline" courses: a summary, topics, and key coursework.
 // Add projects with a matching `course` value (and a section slug) under src/content/projects/.
 
-import { outcomes as bristolCadOutcomes } from './competencies';
+// Every course on the site. Courses with `sections` get project pages and a big card on the home page;
+// courses without sections are "outline" courses: a summary, topics, and key coursework.
+// Add projects with a matching `course` value (and a section slug) under src/content/projects/.
 
 export interface CourseSection {
   slug: string;
@@ -33,7 +35,8 @@ export interface Course {
   topics: string[];
   sections: CourseSection[]; // leave empty for an outline course
   coursework?: string[]; // key assignments, shown on outline courses
-  outcomes?: string[]; // course learning outcomes from the syllabus, shown at the bottom of the course page
+  outcomes?: string[]; // course learning outcomes / objectives from the syllabus
+  genEd?: string; // Bristol Gen. Ed. competency met, if listed in the syllabus
   showCompetencyKey?: boolean; // show the industry competencies key alongside outcomes
 }
 
@@ -91,7 +94,16 @@ export const courses: Course[] = [
       { slug: 'templates', title: 'Drawing Templates', blurb: 'My own SolidWorks sheet templates, each with a title block, tolerance block, and revision block.' },
       { slug: 'design-project', title: 'Design Project', blurb: 'An original project taken from concept sketches to models, assemblies, and drawings.' },
     ],
-    outcomes: bristolCadOutcomes.map((o) => o.text),
+    outcomes: [
+      'Demonstrate common fully defined parametric modeling functions and assembly mating features.',
+      'Utilize third angle projection.',
+      'Follow current ASME (American Society of Mechanical Engineers) engineering standards.',
+      'Create accurate detail drawings.',
+      'Construct student drawing templates.',
+      'Research online mechanical and manufacturing processes, terminology, standards, and products.',
+      'Utilize digital software, databases, and tools vital to the mechanical and manufacturing engineering trade.',
+      'Assess online resources for individual and/or team projects.',
+    ],
     showCompetencyKey: true,
   },
   {
@@ -118,6 +130,15 @@ export const courses: Course[] = [
     sections: [
       { slug: 'final-project', title: 'Final Project', blurb: 'The capstone program that pulls the semester together.' },
       { slug: 'c-projects', title: 'C Programs', blurb: 'Weekly code projects, from printf and scanf to pointers, structs, and file I/O.' },
+    ],
+    genEd: 'Information Literacy',
+    outcomes: [
+      'Login to a Unix/Linux system using secure shell and execute bash shell commands or shell scripts from the prompt including the use of filename substitution.',
+      'Create, change to and remove directories using absolute and relative path names.',
+      'Create and use a function using the C programming language.',
+      'Create and execute make file to compile one or more C programs into binary.',
+      'Create C functions that properly apply the use of various shell looping and decision statements.',
+      'Create C functions that use pointers for variable and array access.',
     ],
   },
 
@@ -150,6 +171,15 @@ export const courses: Course[] = [
       'Final project: a researched Emergency Preparedness Guide in APA format',
     ],
     sections: [],
+    outcomes: [
+      'Recognize and address the needs of different audiences.',
+      'Create a variety of technical and business documents, including letters, memorandums, short reports, formal emails and so on, employing the writing process.',
+      'Demonstrate mastery of the different formats for business and technical documents.',
+      'Display solid proofreading skills relative to grammatical, mechanical, and usage issues.',
+      'Work within groups and collaboratively create technical and business documents.',
+      'Undertake research, identifying relevant print and electronic documents and, when appropriate, developing such applications for primary source investigation as surveys, questionnaires, interviews, and experiments.',
+      'Employ the MLA method of documentation or another recognized field-specific system such as the American Psychological Association (APA) and the Council of Science Editors (CSE).',
+    ],
   },
   {
     slug: 'mth215',
@@ -180,6 +210,15 @@ export const courses: Course[] = [
       'Two timed exams with fully worked solutions',
     ],
     sections: [],
+    genEd: 'Quantitative and Symbolic Reasoning',
+    outcomes: [
+      'Compute the area between curves, volumes of solids of revolution, the average value of a function and arc length of a function.',
+      'Compute antiderivatives of functions using several techniques.',
+      'Use numerical techniques to approximate definite integrals.',
+      'Determine whether sequences and series converge or diverge.',
+      'Approximate functions as Taylor polynomials.',
+      'Analyze, graph and compute the derivatives of parametric equations and functions in polar coordinates.',
+    ],
   },
   {
     slug: 'phy211',
@@ -207,6 +246,15 @@ export const courses: Course[] = [
       'Cumulative final exam',
     ],
     sections: [],
+    genEd: 'Scientific Reasoning and Discovery',
+    outcomes: [
+      'Apply knowledge of forces, energy, momentum, and torque to solve both numerical and symbolic physics problems.',
+      'Utilize mathematical tools such as dimensional analysis, vectors, and basic calculus.',
+      'Model real world situations using physics tools and concepts.',
+      'Analyze laboratory data, including sources of error.',
+      'Recognize the power and proper usage of scientific thinking and methods.',
+      'Solve unfamiliar problem types using familiar techniques, a process which requires critical and abstract thinking.',
+    ],
   },
   {
     slug: 'mth214',
@@ -229,6 +277,14 @@ export const courses: Course[] = [
     ],
     coursework: ['WebAssign homework for every section', 'Eight labs', 'Four exams'],
     sections: [],
+    outcomes: [
+      'Define the limit of a function and determine its value graphically, numerically and analytically.',
+      'Determine if a function is continuous at a given point.',
+      'Compute the derivative of a function.',
+      'Apply the concept of differentiation to various applications such as extrema, curve sketching and approximation.',
+      'Define an antiderivative.',
+      'Develop methods to find both approximate and exact areas under a curve.',
+    ],
   },
   {
     slug: 'chm113',
@@ -258,6 +314,16 @@ export const courses: Course[] = [
       'Three exams and a cumulative final',
     ],
     sections: [],
+    genEd: 'Scientific Reasoning and Discovery',
+    outcomes: [
+      'Classify chemical substances as elements, compounds, or mixtures; recognize the names and formulas of pure substances.',
+      'Perform calculations involving the mole concept.',
+      'Make measurements of physical quantities such as mass, volume, length, etc. and analyze data using techniques such as graphing.',
+      'Employ balanced chemical equations to solve stoichiometric problems.',
+      'Perform calculations involving volume, temperature, pressure, and amount of gas using the correct gas laws.',
+      'Carry out calculations involving amounts of reactants, products, and enthalpy of reaction.',
+      'Explain the relationship between the electron configuration of elements and their chemical properties.',
+    ],
   },
 ];
 
