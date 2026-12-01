@@ -2,6 +2,8 @@
 // courses without sections are "outline" courses: a summary, topics, and key coursework.
 // Add projects with a matching `course` value (and a section slug) under src/content/projects/.
 
+import { outcomes as bristolCadOutcomes } from './competencies';
+
 export interface CourseSection {
   slug: string;
   title: string;
@@ -17,6 +19,7 @@ export interface SectionGroup {
   title: string;
   blurb?: string;
   link?: { href: string; label: string }; // e.g. the assembly these parts belong to
+  compact?: boolean; // render cards in a tighter 4-column grid (good for multi-part assembly families)
 }
 
 export interface Course {
@@ -30,6 +33,8 @@ export interface Course {
   topics: string[];
   sections: CourseSection[]; // leave empty for an outline course
   coursework?: string[]; // key assignments, shown on outline courses
+  outcomes?: string[]; // course learning outcomes from the syllabus, shown at the bottom of the course page
+  showCompetencyKey?: boolean; // show the industry competencies key alongside outcomes
 }
 
 export const courses: Course[] = [
@@ -51,39 +56,43 @@ export const courses: Course[] = [
       'CSWA certification prep',
     ],
     sections: [
+      { slug: 'assemblies', title: 'Assemblies', blurb: 'Parts mated together into working mechanisms.' },
+      { slug: 'drawings', title: 'Drawings', blurb: 'Dimensioned engineering drawings ready for the shop.' },
       {
         slug: 'models',
         title: 'Models',
         blurb: 'Individual parts built from sketches and features.',
         groups: [
           {
+            slug: 'reverse-engineering',
+            title: '3D Sketching & Reverse Engineering',
+            blurb: 'Everyday products modeled in SolidWorks, including a wire rack built from a 3D sketch.',
+          },
+          {
             slug: 'arbor-press',
             title: 'Arbor Press',
             blurb: 'Parts of the A1000 arbor press, a rack-and-pinion hand press.',
             link: { href: '/cad111/assemblies/a1000', label: 'See the assembly' },
+            compact: true,
           },
           {
             slug: 'c-clamp',
             title: 'C-Clamp',
             blurb: 'Parts of the C1000 4" C-clamp.',
             link: { href: '/cad111/assemblies/c1000', label: 'See the assembly' },
+            compact: true,
           },
-          { slug: 'vise', title: "Machinist's Vise", blurb: 'Parts from the V1000 machinist vise.' },
-          { slug: 'corkscrew', title: 'Corkscrew', blurb: 'Parts from the CS1000 corkscrew.' },
+          { slug: 'vise', title: "Machinist's Vise", blurb: 'Parts from the V1000 machinist vise.', compact: true },
+          { slug: 'corkscrew', title: 'Corkscrew', blurb: 'Parts from the CS1000 corkscrew.', compact: true },
           { slug: 'practice', title: 'Practice Parts', blurb: 'Stand-alone parts from the CAD111 exercises.' },
-          {
-            slug: 'reverse-engineering',
-            title: '3D Sketching & Reverse Engineering',
-            blurb: 'Everyday products modeled in SolidWorks, including a wire rack built from a 3D sketch.',
-          },
           { slug: 'tutorials', title: 'SolidWorks Tutorials', blurb: 'The first parts, built step by step.' },
         ],
       },
-      { slug: 'assemblies', title: 'Assemblies', blurb: 'Parts mated together into working mechanisms.' },
-      { slug: 'drawings', title: 'Drawings', blurb: 'Dimensioned engineering drawings ready for the shop.' },
       { slug: 'templates', title: 'Drawing Templates', blurb: 'My own SolidWorks sheet templates, each with a title block, tolerance block, and revision block.' },
       { slug: 'design-project', title: 'Design Project', blurb: 'An original project taken from concept sketches to models, assemblies, and drawings.' },
     ],
+    outcomes: bristolCadOutcomes.map((o) => o.text),
+    showCompetencyKey: true,
   },
   {
     slug: 'cis158',
@@ -107,8 +116,8 @@ export const courses: Course[] = [
       'File processing and command-line arguments',
     ],
     sections: [
-      { slug: 'c-projects', title: 'C Programs', blurb: 'Weekly code projects, from printf and scanf to pointers, structs, and file I/O.' },
       { slug: 'final-project', title: 'Final Project', blurb: 'The capstone program that pulls the semester together.' },
+      { slug: 'c-projects', title: 'C Programs', blurb: 'Weekly code projects, from printf and scanf to pointers, structs, and file I/O.' },
     ],
   },
 

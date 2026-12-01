@@ -5,8 +5,10 @@ import { projectHref, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
+  category?: string;
+  compact?: boolean;
 }
-const { project } = Astro.props;
+const { project, category, compact = false } = Astro.props;
 const d = project.data;
 const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.files.length === 1 ? "" : "s"}`, d.pdf && 'PDF', d.gallery.length > 0 && `${d.gallery.length} img`].filter(Boolean);
 ---
@@ -31,12 +33,13 @@ const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.
       )
     }
   </div>
-  <div class="flex flex-1 flex-col p-5">
-    <h3 class="text-lg font-semibold leading-snug group-hover:text-accent">{d.title}</h3>
-    <p class="mt-2 line-clamp-3 text-sm text-muted">{d.summary}</p>
+  <div class={`flex flex-1 flex-col ${compact ? 'p-3.5' : 'p-5'}`}>
+    {category && <p class="label mb-1.5 text-accent">{category}</p>}
+    <h3 class={`${compact ? 'text-base' : 'text-lg'} font-semibold leading-snug group-hover:text-accent`}>{d.title}</h3>
+    <p class={`mt-2 text-muted ${compact ? 'line-clamp-2 text-xs' : 'line-clamp-3 text-sm'}`}>{d.summary}</p>
     {
       badges.length > 0 && (
-        <ul class="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Includes">
+        <ul class={`mt-auto flex flex-wrap gap-2 ${compact ? 'pt-3' : 'pt-4'}`} aria-label="Includes">
           {badges.map((b) => (
             <li class="rounded border border-accent/50 px-2 py-0.5 font-mono text-[0.7rem] text-accent">{b}</li>
           ))}

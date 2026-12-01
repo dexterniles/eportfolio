@@ -32,19 +32,18 @@ const projects = defineCollection({
     }),
 });
 
-// One Markdown file per Portfolio group in src/content/showcase/, grouped by SolidWorks skill.
-// The body is the group's reflection: 3–4 sentences, with SolidWorks terms written *like this*
-// so they render highlighted. (At least 3 groups must have 3+ examples; see src/lib/showcase.ts.)
+// One Markdown file per Portfolio group in src/content/showcase/, grouped by engineering discipline.
+// The body is a concise summary of the work and tools used.
 const showcase = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/showcase' }),
   schema: z.object({
     title: z.string(),
-    summary: z.string(), // one line, shown on the home-page teaser
-    why: z.string(), // one line on why the skill matters on the job (the industry competencies)
-    competencies: z.array(z.enum(competencySlugs)).min(1),
+    summary: z.string(), // one line, shown under the heading and on the Home teaser
+    why: z.string().optional(),
+    competencies: z.array(z.enum(competencySlugs)).default([]),
     outcomes: z.array(z.enum(outcomeSlugs)).default([]),
     skills: z.array(z.string()).default([]),
-    projects: z.array(reference('projects')).min(1), // project ids, e.g. cad111/models/a1005
+    projects: z.array(reference('projects')).min(1), // project ids, e.g. cad111/models/a1005 (first item is featured on Home)
     // A group still waiting on work: shown on the dev server only, never published.
     draft: z.boolean().default(false),
     order: z.number().default(0),

@@ -70,5 +70,3 @@ export const outcomes: Outcome[] = [
 
 export const competencySlugs = competencies.map((c) => c.slug) as [string, ...string[]];
 export const outcomeSlugs = outcomes.map((o) => o.slug) as [string, ...string[]];
-export const getCompetency = (slug: string) => competencies.find((c) => c.slug === slug)!;
-export const getOutcome = (slug: string) => outcomes.find((o) => o.slug === slug)!;

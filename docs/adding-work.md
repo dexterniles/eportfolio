@@ -119,17 +119,17 @@ the `cover:` line to add if it's missing. The first time on a new computer, and 
 
 ## 6. Feature it on the Portfolio page (optional)
 
-The [Portfolio page](https://dexterniles.vercel.app/portfolio) groups your work by SolidWorks skill. Each group is
-a Markdown file in `src/content/showcase/`: the front matter has a one-line `summary`, a one-line `why` (why the skill
-matters on the job), the competencies, course outcomes, skills, and `projects` (by path, e.g.
-`cad111/models/spur-gear`). The body is the group's **reflection**: 3–4 sentences on how you used the skills, with
-SolidWorks terms written `*Extruded Boss/Base*` so they show highlighted.
+The [Portfolio page](https://dexterniles.vercel.app/portfolio) highlights a curated set of work across four
+categories (`Assemblies & Mechanisms`, `Part Modeling & Reverse Engineering`, `Drawings & Templates`, and
+`Software & C Programming`). Each category is a Markdown file in `src/content/showcase/` with a one-line `summary`,
+`skills`, and `projects` (by path, e.g. `cad111/models/spur-gear`). The first item in `projects` is also featured
+as that category's flagship card on the Home page, and the body summarizes the work and tools used.
 
-The page needs at least 3 published groups with 3 or more projects each (the build stops otherwise); other groups
-can be smaller. Set `draft: true` on a group that isn't ready and it only shows on the dev server. Competency and
-outcome wording lives in [`src/data/competencies.ts`](../src/data/competencies.ts).
+Set `draft: true` on a category that isn't ready and it only shows on the dev server. Course learning outcomes and
+the industry competency key live at the bottom of each course page via `outcomes` / `showCompetencyKey` in
+[`src/data/courses.ts`](../src/data/courses.ts) and [`src/data/competencies.ts`](../src/data/competencies.ts).
 
-A project in a group automatically shows a "Featured in" link back to the Portfolio page.
+A project in a showcase category automatically shows a "Featured in" link back to the Portfolio page.
 
 ## 7. Preview and publish
 

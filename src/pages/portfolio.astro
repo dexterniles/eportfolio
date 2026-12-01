@@ -2,12 +2,11 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { competencies, getCompetency, getOutcome, outcomes } from '../data/competencies';
 import { getGroupProjects, getShowcaseGroups, zones } from '../lib/showcase';
 import { site } from '../site.config';
 
-// Selected work, grouped by skill set and tied to the industry competencies and Bristol course outcomes.
-// Groups live in src/content/showcase/ (one Markdown file each); the body is the group's narrative.
+// Selected work across engineering design and programming.
+// Groups live in src/content/showcase/ (one Markdown file each); the body summarizes the work.
 const groups = await Promise.all(
   (await getShowcaseGroups()).map(async (group) => ({
     group,
@@ -20,7 +19,7 @@ const exampleCount = groups.reduce((n, g) => n + g.projects.length, 0);
 
 <Base
   title="Portfolio"
-  description={`Selected CAD work by ${site.name}, grouped by SolidWorks skill: ${groups.map(({ group }) => group.data.title).join('; ')}.`}
+  description={`Selected CAD and programming work by ${site.name}: ${groups.map(({ group }) => group.data.title).join(', ')}.`}
   sheet="Portfolio"
 >
   <nav aria-label="Breadcrumb" class="pt-10 font-mono text-xs text-muted">
@@ -33,74 +32,42 @@ const exampleCount = groups.reduce((n, g) => n + g.projects.length, 0);
     <p class="label">Portfolio · Selected work</p>
     <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-6xl">
       Selected <span class="text-accent">work</span>
-      <span class="mt-1 block text-2xl font-semibold text-ink sm:text-3xl">Mechanical design in SolidWorks</span>
+      <span class="mt-1 block text-2xl font-semibold text-ink sm:text-3xl">CAD design, drawings, and C software</span>
     </h1>
     <div class="mt-4 max-w-3xl space-y-4 text-lg text-muted">
       <p>
-        I'm {site.name}, a Mechanical Engineering transfer student at {site.school}. This page collects my
-        CAD work so far, grouped by the SolidWorks skills behind it. Each group has a short reflection on how I used
-        those skills to make the work, and why they matter to an engineering team: building models that can change,
-        making parts that fit together, and documenting designs so other people can build them.
+        I'm {site.name}, a Mechanical Engineering transfer student at {site.school}. This page highlights a curated
+        set of projects across SolidWorks assemblies, parametric parts, engineering drawings, and C programming on
+        Linux.
       </p>
       <p>
-        Every example opens to an interactive 3D model or a full drawing sheet, so you can inspect the work directly.
+        Every example opens to an interactive 3D viewer, full drawing sheet, or syntax-highlighted source code — and
+        each <a href="/#coursework" class="text-accent hover:underline">course page</a> holds the complete archive.
       </p>
     </div>
 
-    <div class="mt-8 grid gap-6 md:grid-cols-[14rem_1fr]">
-      <dl class="h-fit space-y-4 rounded-md border border-line bg-surface p-5">
-        <div>
-          <dt class="label">Course</dt>
-          <dd class="mt-1 font-mono text-sm"><a href="/cad111" class="hover:text-accent">CAD111</a></dd>
-        </div>
-        <div>
-          <dt class="label">Software</dt>
-          <dd class="mt-1 font-mono text-sm">SolidWorks</dd>
-        </div>
-        <div>
-          <dt class="label">Groups</dt>
-          <dd class="mt-1 font-mono text-sm">{groups.length}</dd>
-        </div>
-        <div>
-          <dt class="label">Examples</dt>
-          <dd class="mt-1 font-mono text-sm">{exampleCount}</dd>
-        </div>
-      </dl>
+    <dl class="mt-8 grid gap-4 rounded-md border border-line bg-surface p-5 sm:grid-cols-4">
       <div>
-        <h2 class="label">Competencies</h2>
-        <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-          {
-            competencies.map((c) => (
-              <li class="rounded-md border border-line bg-surface px-4 py-3">
-                <span class="font-semibold">{c.title}</span>
-                <span class="mt-1 block text-sm text-muted">{c.short}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <dt class="label">Focus</dt>
+        <dd class="mt-1 font-mono text-sm">Mechanical Design &amp; C</dd>
       </div>
-    </div>
-
-    <details class="group mt-6 rounded-md border border-line bg-surface">
-      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
-        <span class="label">Bristol course outcomes</span>
-        <span class="font-mono text-sm text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
-      </summary>
-      <ol class="grid gap-x-8 gap-y-3 border-t border-line px-5 py-4 sm:grid-cols-2">
-        {
-          outcomes.map((o) => (
-            <li class="flex gap-3">
-              <span class="font-mono font-bold text-accent">{o.number}</span>
-              <span class="text-sm">{o.text}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </details>
+      <div>
+        <dt class="label">Tools</dt>
+        <dd class="mt-1 font-mono text-sm">SolidWorks · C · Linux</dd>
+      </div>
+      <div>
+        <dt class="label">Categories</dt>
+        <dd class="mt-1 font-mono text-sm">{groups.length}</dd>
+      </div>
+      <div>
+        <dt class="label">Selected works</dt>
+        <dd class="mt-1 font-mono text-sm">{exampleCount}</dd>
+      </div>
+    </dl>
 
     {
       groups.length > 0 && (
-        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Jump to group">
+        <ul class="mt-8 flex flex-wrap gap-2" aria-label="Jump to category">
           {groups.map(({ group }, i) => (
             <li>
               <a
@@ -123,7 +90,7 @@ const exampleCount = groups.reduce((n, g) => n + g.projects.length, 0);
         <section id={group.id} aria-labelledby={`${group.id}-title`} class="scroll-mt-20 border-t border-line py-12">
           {d.draft && (
             <p class="mb-6 inline-block rounded bg-highlight px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-widest text-paper">
-              Draft: dev server only{projects.length < 3 && ` · needs ${3 - projects.length} more`}
+              Draft: dev server only
             </p>
           )}
           <div class="flex items-baseline gap-4">
@@ -132,55 +99,27 @@ const exampleCount = groups.reduce((n, g) => n + g.projects.length, 0);
             </span>
             <div>
               <h2 id={`${group.id}-title`} class="text-2xl font-bold tracking-tight">{d.title}</h2>
-              <ul class="mt-3 flex flex-wrap gap-2" aria-label="Competencies">
-                {d.competencies.map((c) => (
-                  <li class="rounded border border-accent/50 bg-accent/10 px-2.5 py-1 font-mono text-xs text-accent">{getCompetency(c).title}</li>
-                ))}
-              </ul>
+              <p class="mt-1 text-muted">{d.summary}</p>
             </div>
           </div>
 
           <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <article class="max-w-3xl">
-              <h3 class="label">Reflection</h3>
-              <div class="reflection prose-blueprint mt-3">
-                <Content />
-              </div>
-              <p class="mt-5 border-l-2 border-accent pl-4 text-muted">
-                <strong class="font-semibold text-ink">Why it matters:</strong> {d.why}
-              </p>
+            <article class="prose-blueprint max-w-3xl">
+              <Content />
             </article>
-            <aside class="h-fit space-y-5 rounded-md border border-line bg-surface p-5">
-              {d.skills.length > 0 && (
-                <div>
-                  <h3 class="label">Skills used</h3>
-                  <ul class="mt-3 space-y-2">
-                    {d.skills.map((s) => (
-                      <li class="flex gap-2.5 text-sm">
-                        <span class="mt-1.5 size-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {d.outcomes.length > 0 && (
-                <div class="border-t border-line pt-5">
-                  <h3 class="label">Course outcomes</h3>
-                  <ul class="mt-3 space-y-2">
-                    {d.outcomes.map((slug) => {
-                      const o = getOutcome(slug);
-                      return (
-                        <li class="flex gap-2.5 text-sm">
-                          <span class="font-mono font-bold text-accent">{o.number}</span>
-                          <span>{o.text}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-            </aside>
+            {d.skills.length > 0 && (
+              <aside class="h-fit rounded-md border border-line bg-surface p-5">
+                <h3 class="label">Skills &amp; tools</h3>
+                <ul class="mt-3 space-y-2">
+                  {d.skills.map((s) => (
+                    <li class="flex gap-2.5 text-sm">
+                      <span class="mt-1.5 size-1.5 shrink-0 rotate-45 bg-accent" aria-hidden="true" />
+                      <span>{s}</span>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
           </div>
 
           <h3 class="label mt-10">Examples · {projects.length}</h3>

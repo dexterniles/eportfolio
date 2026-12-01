@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { competencies } from '../../data/competencies';
 import { courses, type Course } from '../../data/courses';
 import { getCourseProjects, groupAnchor } from '../../lib/projects';
 
@@ -149,10 +150,10 @@ const zones = 'ABCDEFGH';
                     )}
                   </div>
                   {g.blurb && <p class="mt-2 text-sm text-muted">{g.blurb}</p>}
-                  <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul class={`mt-6 ${g.compact ? 'grid grid-cols-2 gap-4 lg:grid-cols-4' : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'}`}>
                     {g.items.map((p) => (
                       <li>
-                        <ProjectCard project={p} />
+                        <ProjectCard project={p} compact={g.compact} />
                       </li>
                     ))}
                   </ul>
@@ -185,6 +186,48 @@ const zones = 'ABCDEFGH';
           </section>
         )}
       </>
+    )
+  }
+
+  {
+    ((course.outcomes && course.outcomes.length > 0) || course.showCompetencyKey) && (
+      <section aria-labelledby="outcomes-title" class="border-t border-line py-12">
+        <h2 id="outcomes-title" class="label">Syllabus &amp; learning outcomes</h2>
+        <div class="mt-4 space-y-4">
+          {course.outcomes && course.outcomes.length > 0 && (
+            <details class="group rounded-md border border-line bg-surface">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
+                <span class="label">{course.code} course outcomes ({course.outcomes.length})</span>
+                <span class="font-mono text-sm text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <ol class="grid gap-x-8 gap-y-3 border-t border-line px-5 py-4 sm:grid-cols-2">
+                {course.outcomes.map((text, idx) => (
+                  <li class="flex gap-3">
+                    <span class="font-mono font-bold text-accent">{idx + 1}</span>
+                    <span class="text-sm">{text}</span>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          {course.showCompetencyKey && (
+            <details class="group rounded-md border border-line bg-surface">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 [&::-webkit-details-marker]:hidden">
+                <span class="label">Industry competencies key</span>
+                <span class="font-mono text-sm text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <ul class="grid gap-3 border-t border-line px-5 py-4 sm:grid-cols-2">
+                {competencies.map((c) => (
+                  <li class="rounded-md border border-line bg-paper px-4 py-3">
+                    <span class="font-semibold">{c.title}</span>
+                    <span class="mt-1 block text-sm text-muted">{c.definition}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      </section>
     )
   }
 </Base>

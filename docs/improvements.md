@@ -4,16 +4,14 @@ What's still to do on the site. Check items off as they ship, with a dated note;
 are cleared out from time to time (the last cleanup was Nov 23 2026). What was done and why is in
 the Git history (`git log`).
 
-## CAD111 midterm portfolio (Week 8 grading matrix)
+## Coursework & CAD111 polish
 
-The Portfolio page is grouped by SolidWorks skill, with a 3–4 sentence reflection per group
-(SolidWorks terms highlighted) and the competency tags from the first Portfolio assignment.
-Assemblies must show exploded and collapsed views. Still open:
-
-- [ ] **Final pass with Dexter on the reflections.** They're first drafts: check the features
-      named in each group against what was actually used, including group E's (3D Sketch, Sketch
-      Fillets, Swept Boss/Base, and Linear Pattern for the oven rack). Also confirm the C1000 mates.
-      (Confirmed Nov 8: the arbor press uses SolidWorks' Rack and Pinion mechanical mate.)
+- [x] **Restructure Home, Portfolio, and Course pages for employers** *(Dec 1, 2026)*: Home now features
+      `A1000` in the hero + Résumé button + 4 discipline flagship cards; Portfolio curates 11 projects across 4
+      categories; CAD111/CIS158 put assemblies, drawings, and final project first, compact sub-assembly parts,
+      and move outcomes & competencies to the bottom of the course page.
+- [ ] **Syllabi outcomes for remaining courses.** Drop course syllabi in `inbox/documents/` and populate
+      `outcomes` for CIS158, ENG215, MTH215, PHY211, MTH214, and CHM113 in `src/data/courses.ts`.
 - [ ] **Waiting on exports:** the metric drawing template, and other special models
       (configurations, design tables).
 - [ ] **Template fixes in SolidWorks** (from the Nov 23 upload), then re-export the PDFs to the inbox:

@@ -17,5 +17,5 @@ export const site = {
   github: 'https://github.com/dexterniles/eportfolio',
   // Drop a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf'.
   // Leave as null to hide the résumé link everywhere.
-  resume: null as string | null,
+  resume: '/resume.pdf' as string | null,
 };

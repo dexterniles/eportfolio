@@ -7,7 +7,7 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { model, title, coverAlt } = project.data;
+const { model, title, coverAlt, view } = project.data;
 ---
 
 <figure class="hero-model">
@@ -21,8 +21,8 @@ const { model, title, coverAlt } = project.data;
       data-swipe-scroll="true"
       data-rotate-speed="24"
       data-rotate-delay="1500"
-      data-theta="0"
-      data-phi="72"
+      data-theta={view?.theta ?? 0}
+      data-phi={view?.phi ?? 72}
       role="img"
       aria-label={coverAlt ?? `3D model of ${title}`}
     >
