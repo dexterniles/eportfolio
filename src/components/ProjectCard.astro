@@ -7,8 +7,10 @@ interface Props {
   project: Project;
   category?: string;
   compact?: boolean;
+  headingLevel?: 'h3' | 'h4';
 }
-const { project, category, compact = false } = Astro.props;
+const { project, category, compact = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
 const d = project.data;
 const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.files.length === 1 ? "" : "s"}`, d.pdf && 'PDF', d.gallery.length > 0 && `${d.gallery.length} img`].filter(Boolean);
 ---
@@ -35,7 +37,7 @@ const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.
   </div>
   <div class={`flex flex-1 flex-col ${compact ? 'p-3.5' : 'p-5'}`}>
     {category && <p class="label mb-1.5 text-accent">{category}</p>}
-    <h3 class={`${compact ? 'text-base' : 'text-lg'} font-semibold leading-snug group-hover:text-accent`}>{d.title}</h3>
+    <Heading class={`${compact ? 'text-base' : 'text-lg'} font-semibold leading-snug group-hover:text-accent`}>{d.title}</Heading>
     <p class={`mt-2 text-muted ${compact ? 'line-clamp-2 text-xs' : 'line-clamp-3 text-sm'}`}>{d.summary}</p>
     {
       badges.length > 0 && (

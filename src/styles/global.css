@@ -83,6 +83,14 @@
     outline: 2px solid var(--highlight);
     outline-offset: 3px;
   }
+  /* Prevent background page scrolling while a modal <dialog> (e.g. gallery lightbox) is open. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }

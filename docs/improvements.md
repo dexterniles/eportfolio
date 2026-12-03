@@ -39,8 +39,8 @@ the Git history (`git log`).
       attachments. From the Nov 23 review; keep the current look.
 - [ ] **Matching card covers.** Put CIS158's terminal covers on the same panel as the CAD renders,
       so cards on the two course pages look like a set.
-- [ ] **Per-project share previews.** Use each project's cover as its link-preview image instead
-      of the site-wide card.
+- [x] **Per-project share previews** *(Dec 3, 2026)*: `Base.astro` now uses each project's `cover` image
+      (and `coverAlt`) for its `og:image` meta tags, falling back to `/og.png` elsewhere.
 - [ ] **Multi-sheet drawings on iPhone.** Embedded PDFs show only page 1 on iPhone. Fine for
       one-sheet drawings; switch to a page-by-page image view if a multi-sheet drawing is added.
 

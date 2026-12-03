@@ -26,7 +26,7 @@ const { images } = Astro.props;
     }
   </ul>
 
-  <dialog class="m-auto max-h-[92dvh] w-[min(92vw,1100px)] rounded-md border border-line bg-surface p-0 text-ink backdrop:bg-black/70">
+  <dialog closedby="any" aria-label="Image gallery" class="m-auto max-h-[92dvh] w-[min(92vw,1100px)] rounded-md border border-line bg-surface p-0 text-ink backdrop:bg-black/70">
     {
       images.map((img, i) => (
         <figure data-slide={i} hidden>
@@ -83,7 +83,17 @@ const { images } = Astro.props;
       b.addEventListener('click', () => show(current + Number(b.dataset.step))),
     );
     g.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => (pressedOutside = outside(e)));
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e)) dialog.close();
+      });
+    }
     dialog.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') show(current + 1);
       if (e.key === 'ArrowLeft') show(current - 1);

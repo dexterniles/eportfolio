@@ -52,6 +52,9 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
       <div class="pointer-events-none absolute inset-x-0 top-0 h-0.5 transition-opacity">
         <div data-progress class="h-full w-0 bg-accent transition-[width]"></div>
       </div>
+      <p data-error class="pointer-events-none hidden h-full place-items-center p-6 text-center font-mono text-sm text-muted">
+        3D preview couldn't load here — use Download .glb below.
+      </p>
     </div>
 
     <div class="absolute right-3 top-3 flex gap-2">
@@ -149,6 +152,9 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
   }
   .cad-viewer:focus-visible {
     box-shadow: inset 0 0 0 2px var(--highlight);
+  }
+  .cad-viewer[data-loaded='error'] [data-error] {
+    display: grid;
   }
   [data-stage]:fullscreen {
     background: var(--paper);

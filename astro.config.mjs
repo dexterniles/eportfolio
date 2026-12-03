@@ -15,6 +15,31 @@ const site =
 export default defineConfig({
   site,
   integrations: [sitemap()],
+  // Generate strict SHA-256 CSP meta tags for Astro's inlined scripts and styles.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "object-src 'self'", // PDF drawings embedded via <object type="application/pdf">
+        "base-uri 'none'",
+        "form-action 'none'",
+        "img-src 'self' data: blob:",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+      ],
+      scriptDirective: {
+        // 'wasm-unsafe-eval' is required by three.js MeshoptDecoder (WebAssembly) for compressed .glb models.
+        resources: ["'self'", "'wasm-unsafe-eval'"],
+      },
+      styleDirective: {
+        // Inline <style> elements are hashed; `attribute` allows style="..." on Shiki tokens and color swatches.
+        resources: [
+          { resource: "'self'", kind: 'element' },
+          { resource: "'unsafe-inline'", kind: 'attribute' },
+        ],
+      },
+    },
+  },
   // The stylesheet is small; inlining it removes a render-blocking request.
   build: { inlineStylesheets: 'always' },
   // Fetch a page when a link is hovered or tapped, so the page transition starts right away.

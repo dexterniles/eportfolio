@@ -55,7 +55,13 @@ const { Content } = await render(project);
 const featuredIn = await getGroupsForProject(project.id);
 ---
 
-<Base title={d.title} description={d.summary} sheet={`${course.code} · ${run.title}${total > 1 ? ` · ${index + 1} of ${total}` : ''}`}>
+<Base
+  title={d.title}
+  description={d.summary}
+  sheet={`${course.code} · ${run.title}${total > 1 ? ` · ${index + 1} of ${total}` : ''}`}
+  image={d.cover}
+  imageAlt={d.coverAlt}
+>
   <nav aria-label="Breadcrumb" class="pt-10 font-mono text-xs text-muted">
     <a href="/" class="hover:text-accent">Home</a>
     <span aria-hidden="true"> / </span>
