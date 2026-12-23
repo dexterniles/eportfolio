@@ -12,6 +12,8 @@ the Git history (`git log`).
       pages, one panel color, Figtree, and one accent. Contact moved to the footer of every page. Coursework is now a
       section on Home for CAD111 and CIS158 only; the practice parts and small C programs came off the site, but their
       source is still in `cad/` and `public/code/`.
+- [x] **Résumé** *(Dec 23, 2026)*: new PDF, with the About page updated to match (CompuCraft, unit volumes, the
+      Flask network tool, IT and AV skills).
 - [ ] **New project pages:** DR-Z400S conversion and ESP32 instrument display. Waiting on photos and notes; both are
       on Home and About as text for now.
 

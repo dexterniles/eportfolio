@@ -5,11 +5,22 @@ export const jobs = [
     role: 'QC Technician',
     org: 'Rentex Computer and Audio Visual Rentals',
     dates: 'Feb 2026 – Present',
-    short: 'Test and inspect electromechanical, electronic, and optical equipment.',
+    short: 'Test and inspect about 250 units of AV equipment a week, and up to 700 in peak season.',
     points: [
-      'Test and inspect electromechanical, electronic, and optical equipment against performance and quality specifications.',
+      'Test and inspect electromechanical, electronic, optical, and production AV equipment, including Barco and Brompton processors and PTZ cameras. About 250 units a week, and 600 to 700 in peak season.',
       'Isolate electrical, mechanical, firmware, and network faults to the component level, then decide between repair and service.',
-      'Document results and escalate recurring failure trends to service and management.',
+      'Built a Python and Flask tool that finds and identifies AV devices on the local network.',
+      'Maintain company-wide equipment records and escalate recurring failure trends to service and management.',
+    ],
+  },
+  {
+    role: 'Owner / Operator',
+    org: 'CompuCraft (PC and IT services)',
+    dates: 'Ongoing',
+    short: 'PC builds, repairs, and home networks for individual clients.',
+    points: [
+      'Build and maintain PCs, and set up local networks and home servers for individual clients.',
+      'Explain diagnostics, repair options, and quotes in writing to non-technical customers.',
     ],
   },
   {
@@ -37,11 +48,12 @@ export const builds = [
 ];
 
 export const skills = [
-  { area: 'Design', items: 'SolidWorks, Fusion 360, engineering drawings' },
-  { area: 'Test and inspection', items: 'Functional testing, calipers, micrometers, fault isolation, test documentation' },
-  { area: 'Electronics', items: 'Multimeter, oscilloscope, logic analyzer, through-hole and surface mount soldering, ESP32, Pico W' },
+  { area: 'Design', items: 'SolidWorks parts, assemblies, and toleranced drawings; Fusion 360; blueprints and schematics' },
+  { area: 'Test and inspection', items: 'Functional testing, dimensional inspection, calipers, micrometers, fault isolation, test documentation' },
+  { area: 'Electronics', items: 'Multimeter, oscilloscope, logic analyzer, through-hole and surface-mount soldering, PCB assembly, wiring harnesses, ESP32, Pico W' },
   { area: 'Mechanical', items: 'Precision assembly, torque specification, brake, suspension, engine, and drivetrain work' },
-  { area: 'Software', items: 'C, Linux, Git, make' },
+  { area: 'Software', items: 'C, Python, Flask, Linux, Git, make' },
+  { area: 'IT and AV', items: 'TCP/IP networking, PC building, Windows troubleshooting, home servers, Barco and Brompton processors, PTZ and CCU cameras' },
 ];
 
 export const education = [
