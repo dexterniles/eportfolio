@@ -5,13 +5,14 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* White pages, one soft gray-green panel color, and one accent used only for links and buttons.
-   --surface is for controls and cards that sit on a panel. */
+   --surface is for cards that sit on a panel. */
 :root {
   color-scheme: light;
   --paper: #ffffff;
   --panel: #eef1f1;
   --surface: #ffffff;
   --tile: var(--panel); /* behind CAD models and pictures; lighter in dark mode so black edge lines show */
+  --control: #ffffff; /* buttons that sit on a tile */
   --ink: #14201f;
   --ink-muted: #52605f;
   --line: #d8dfde;
@@ -28,20 +29,22 @@
   --header-h: 4rem;
 }
 
+/* Dark mode uses Chrome's own dark grays: sidebar, address bar, and toolbar. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111918;
-  --panel: #1b2524;
-  --surface: #263231;
-  --tile: #344341;
-  --ink: #ebf1f0;
-  --ink-muted: #a9b6b4;
-  --line: #33413f;
+  --paper: #1f1f1f;
+  --panel: #282828;
+  --surface: #3c3c3c;
+  --tile: #3c3c3c;
+  --control: #282828;
+  --ink: #e3e3e3;
+  --ink-muted: #c7c7c7;
+  --line: #525252;
   --accent: #74cbc3;
-  --accent-ink: #0c1b1a;
-  --band: #1b2524;
-  --band-ink: #ebf1f0;
-  --band-muted: #a9b6b4;
+  --accent-ink: #1f1f1f;
+  --band: #282828;
+  --band-ink: #e3e3e3;
+  --band-muted: #c7c7c7;
 }
 
 @theme {
@@ -153,7 +156,7 @@
     border-radius: 999px;
     padding: 0.75rem 1.5rem;
     font-weight: 600;
-    background: var(--surface);
+    background: var(--control);
     transition: background-color 0.15s, color 0.15s;
   }
   .btn:hover { color: var(--accent); }
