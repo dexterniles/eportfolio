@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import { site } from '../src/site.config.ts';
 
 // Any transparent cover render works here.
-const FEATURED = 'src/content/projects/cad111/models/images/pressure-plate.png';
+const FEATURED = 'src/content/projects/images/arbor-press.png';
 
 const W = 1200, H = 630;
 const paper = '#0b1f3f', line = '#6cd0ff', ink = '#e4efff', muted = '#9db4d6', hi = '#ffb454';
@@ -39,13 +39,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   </g>
   <text x="${rx + rw / 2}" y="${dimY + 5}" text-anchor="middle" font-family="Menlo, monospace" font-size="15" letter-spacing="3" fill="${line}">FIG. 1</text>
 
-  <text x="96" y="190" font-family="Menlo, monospace" font-size="18" letter-spacing="3" fill="${muted}">ENGINEERING TRANSFER · MECHANICAL</text>
+  <text x="96" y="190" font-family="Menlo, monospace" font-size="18" letter-spacing="3" fill="${muted}">MECHANICAL ENGINEERING</text>
   <text x="92" y="295" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="100" fill="${ink}">${esc(first)}</text>
   <text x="92" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="100" fill="${line}">${esc(rest.join(' '))}</text>
-  <text x="96" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="${muted}">e-Portfolio · CAD · Projects</text>
+  <text x="96" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="${muted}">CAD · Drawings · Software</text>
 
   <rect x="96" y="490" width="248" height="44" rx="4" fill="none" stroke="${hi}" stroke-width="2"/>
-  <text x="220" y="519" text-anchor="middle" font-family="Menlo, monospace" font-size="16" letter-spacing="2" fill="${hi}">${esc(site.school.toUpperCase().replace(' COMMUNITY COLLEGE', ' CC'))}</text>
+  <text x="220" y="519" text-anchor="middle" font-family="Menlo, monospace" font-size="16" letter-spacing="2" fill="${hi}">QC TECHNICIAN</text>
 </svg>`;
 
 await sharp(Buffer.from(svg))

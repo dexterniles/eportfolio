@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { courses } from '../data/courses';
 ---
 
-<Base title="Page not found" sheet="404">
+<Base title="Page not found">
   <section class="grid place-items-center py-20 text-center sm:py-28">
     <div class="crop-marks w-full max-w-xl rounded-md border-2 border-line bg-surface px-6 py-12 sm:px-10">
       <p class="label">Inspection report</p>
@@ -24,15 +23,7 @@ import { courses } from '../data/courses';
 
       <div class="mt-10 flex flex-wrap justify-center gap-3">
         <a href="/" class="rounded-md bg-accent px-5 py-2.5 font-medium text-accent-ink transition hover:-translate-y-0.5">Back to home</a>
-        <a href="/portfolio" class="rounded-md border-2 border-line px-5 py-2.5 font-medium transition hover:border-accent hover:text-accent">Portfolio</a>
-        {
-          // Only the courses that have project pages.
-          courses.filter((c) => c.sections.length > 0).map((c) => (
-            <a href={`/${c.slug}`} class="rounded-md border-2 border-line px-5 py-2.5 font-medium transition hover:border-accent hover:text-accent">
-              {c.code} work
-            </a>
-          ))
-        }
+        <a href="/projects" class="rounded-md border-2 border-line px-5 py-2.5 font-medium transition hover:border-accent hover:text-accent">Projects</a>
       </div>
     </div>
   </section>

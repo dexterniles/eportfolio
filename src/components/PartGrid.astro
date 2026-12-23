@@ -1,0 +1,39 @@
+---
+// A compact picture grid of catalog parts. Parts with a `source` file link to it on GitHub.
+import { Image } from 'astro:assets';
+import { githubHref, type CatalogItem } from '../lib/projects';
+
+interface Props {
+  items: CatalogItem[];
+}
+const { items } = Astro.props;
+// "A1003 · Pinion Shaft" → number and name on their own lines.
+const split = (title: string) => {
+  const [first, ...rest] = title.split(' · ');
+  return rest.length ? { number: first, name: rest.join(' · ') } : { number: undefined, name: title };
+};
+---
+
+<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+  {
+    items.map(({ data: d }) => {
+      const { number, name } = split(d.title);
+      const Tag = d.source ? 'a' : 'div';
+      return (
+        <li>
+          <Tag
+            class:list={['group block h-full overflow-hidden rounded-md border border-line bg-surface', d.source && 'transition hover:border-accent']}
+            {...(d.source && { href: githubHref(d.source), target: '_blank', rel: 'noopener' })}
+          >
+            {d.cover && <Image src={d.cover} alt={d.coverAlt ?? ''} width={400} class="aspect-[3/2] w-full border-b border-line bg-paper object-contain" />}
+            <span class="block p-3">
+              {number && <span class="label block">{number}</span>}
+              <span class:list={['block text-sm font-semibold leading-snug', d.source && 'group-hover:text-accent']}>{name}</span>
+              {d.source && <span class="sr-only">(opens on GitHub in a new tab)</span>}
+            </span>
+          </Tag>
+        </li>
+      );
+    })
+  }
+</ul>

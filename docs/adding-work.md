@@ -4,35 +4,28 @@
 > `code/`, `images/`, `documents/`) and ask your coding agent to process the inbox. The steps below are the
 > manual route.
 
-Each project is one Markdown file in `src/content/projects/<course>/<section>/`.
-The file name becomes the URL: `src/content/projects/cad111/models/gear.md` → `/cad111/models/gear`.
+There are two kinds of entry:
+
+- **Project** (`src/content/projects/<name>.md`): work worth an employer's click. It gets a page at `/projects/<name>`.
+- **Catalog item** (`src/content/catalog/parts/` or `programs/`): a single part or small program. It has no page. It
+  shows up inside a project, or on the Coursework page with a link to its source on GitHub.
 
 ## 1. Copy the template
 
-Copy [`templates/project.md`](../templates/project.md) into the right folder, for example
-`src/content/projects/cad111/models/spur-gear.md` (create the folder if it doesn't exist yet), then fill it in.
-It includes the full front-matter options and suggested headings for each section.
-
-After adding a new file or folder, restart the dev server (`npx astro dev stop`, then `npx astro dev --background`
-or `npm run dev`) so the page shows up.
+For a project, copy [`templates/project.md`](../templates/project.md) to `src/content/projects/<name>.md`. For a catalog
+item, copy an existing one, such as `src/content/catalog/parts/v1003.md`. Restart the dev server after adding a file.
 
 ## 2. Fill in the front matter
 
-Title CAD111 parts with their part number and **official name** from
-[`src/data/part-numbers.ts`](../src/data/part-numbers.ts) (the course's part number list), e.g.
-`A1003 · Pinion Shaft`. Projects without a part number (the oven rack, the light switch cover) just use their name.
-Every image needs `coverAlt` or `alt` text describing it for visitors using screen readers.
+The schema, with a comment on every field, is in [`src/content.config.ts`](../src/content.config.ts). Notes:
 
-The collection schema is defined in [`src/content.config.ts`](../src/content.config.ts). Key fields:
-
-- `course` / `section`: must match a slug in [`src/data/courses.ts`](../src/data/courses.ts).
-- `group`: for CAD111 `models`, set one of `arbor-press`, `c-clamp`, `vise`, `corkscrew`, `practice`,
-  `reverse-engineering`, or `tutorials` (a typo stops the build with the list of valid names). A model without
-  `group:` sorts last under "Other". `order` sets its place inside the group, and Previous/Next steps through that
-  group. To add a group, add it to that section's `groups` list in `src/data/courses.ts`.
-- `model` / `pdf` / `code`: paths under `public/` (e.g. `/models/spur-gear.glb`, `/drawings/spur-gear.pdf`,
-  or `{ dir: '/code/cis158/uppercase', files: ['main.c', 'Makefile'] }`).
-- `cover` / `gallery`: paths relative to the Markdown file (e.g. `./images/spur-gear.png`).
+- Keep `summary` to one sentence and the write-up to about 200 words.
+- Every image needs alt text describing it.
+- `order` sets the position. The first four projects are also on Home, and the first one with a `model` spins in its hero.
+- `draft: true` keeps a project on the dev server only.
+- Catalog items need a `set:` from [`src/data/sets.ts`](../src/data/sets.ts). A project shows a set with `parts: <set>`.
+- Title CAD111 parts with the official name from [`src/data/part-numbers.ts`](../src/data/part-numbers.ts), e.g.
+  `A1003 · Pinion Shaft`.
 
 ## 3. Add a 3D model (`.glb`)
 
@@ -80,9 +73,9 @@ part into one mesh, so the site can't color or explode them.
    Parts that already have a model are skipped (`--force` overwrites), and each part's size is printed for its
    spec table. Leave out parts you didn't model with `--skip A1001` (the arbor press frame was supplied by the
    instructor; credit supplied parts in the assembly's `labels:` instead of giving them a page). Then give each new
-   part a page in `models/` (title `A1003 · Pinion Shaft`, spec table with an Assembly row linking back) and run
+   part a file in `src/content/catalog/parts/` (title `A1003 · Pinion Shaft`) and run
    `npm run covers`.
-3. Make the page in `src/content/projects/<course>/assemblies/` with `model:` pointing at the file. The viewer adds an
+3. Make the project in `src/content/projects/` with `model:` pointing at the file. The viewer adds an
    **Explode** button (and the **E** key), dashed explode lines, and a color key that links each part to its page.
 4. Optional front matter:
    ```yaml
@@ -90,7 +83,7 @@ part into one mesh, so the site can't color or explode them.
    explode:                       # [x, y, z] in assembly radii, Y up; parts left out slide out automatically
      A1002: [0, 0.75, 0]          #   by part number…
      "A1013#2": [0, 0, 0.45]      #   …or one placed copy, counted in file order
-   labels:                        # names in the color key for parts without their own page
+   labels:                        # names in the color key for parts not in part-numbers.ts
      A1001: Frame
    ```
 5. Render the cover after the dev server has seen the new page (`npm run covers -- a1000`). Assembly covers are
@@ -99,7 +92,8 @@ part into one mesh, so the site can't color or explode them.
 ## 4. Add a drawing PDF
 
 In a SolidWorks drawing: **File → Save As → Adobe Portable Document Format (\*.pdf)**.
-Put it in `public/drawings/` and set `pdf: /drawings/<name>.pdf`.
+Put it in `public/drawings/` and add it to the project's `sheets:` with a title, an `image` path, and alt text.
+`npm run covers` renders the image, which phones show when they can't display the PDF.
 
 ## 5. Add images
 
@@ -117,21 +111,7 @@ It saves to `images/<name>.png` beside the Markdown file (or wherever `cover:` p
 the `cover:` line to add if it's missing. The first time on a new computer, and after Playwright updates, run
 `npx playwright install chromium`.
 
-## 6. Feature it on the Portfolio page (optional)
-
-The [Portfolio page](https://dexterniles.vercel.app/portfolio) highlights a curated set of work across four
-categories (`Assemblies & Mechanisms`, `Part Modeling & Reverse Engineering`, `Drawings & Templates`, and
-`Software & C Programming`). Each category is a Markdown file in `src/content/showcase/` with a one-line `summary`,
-`skills`, and `projects` (by path, e.g. `cad111/models/spur-gear`). The first item in `projects` is also featured
-as that category's flagship card on the Home page, and the body summarizes the work and tools used.
-
-Set `draft: true` on a category that isn't ready and it only shows on the dev server. Course learning outcomes and
-the industry competency key live at the bottom of each course page via `outcomes` / `showCompetencyKey` in
-[`src/data/courses.ts`](../src/data/courses.ts) and [`src/data/competencies.ts`](../src/data/competencies.ts).
-
-A project in a showcase category automatically shows a "Featured in" link back to the Portfolio page.
-
-## 7. Preview and publish
+## 6. Preview and publish
 
 ```sh
 npm run dev      # preview at http://localhost:4321
@@ -141,7 +121,6 @@ git add -A && git commit -m "Add spur gear" && git push   # Vercel deploys autom
 
 ## Personal info, résumé, and courses
 
-- Name, tagline, intro, tools list, emails, LinkedIn, résumé: [`src/site.config.ts`](../src/site.config.ts)
-  (for the résumé, put the PDF at `public/resume.pdf` and set `resume: '/resume.pdf'`)
-- Add a course or section: [`src/data/courses.ts`](../src/data/courses.ts), then create a matching folder under
-  `src/content/projects/`
+- Name, tagline, email, LinkedIn, résumé: [`src/site.config.ts`](../src/site.config.ts) (the PDF is `public/resume.pdf`)
+- Jobs, builds, skills, education: [`src/data/experience.ts`](../src/data/experience.ts). Keep it in step with the résumé.
+- Courses: [`src/data/courses.ts`](../src/data/courses.ts)

@@ -276,6 +276,18 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
   controls.dampingFactor = 0.08;
   controls.enableZoom = opts.zoom;
   controls.enablePan = opts.pan;
+  // Scrolling the page past a viewer must not get caught by it, so the wheel zooms only after a
+  // press on the model (until the pointer leaves), with Ctrl/Cmd held (also a trackpad pinch), or
+  // in fullscreen. Runs in the capture phase, before OrbitControls sees the event. When zoom is
+  // off, OrbitControls ignores the wheel and the page scrolls as usual.
+  if (opts.zoom) {
+    let engaged = false;
+    container.addEventListener('pointerdown', () => { engaged = controls.enableZoom = true; }, true);
+    container.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') engaged = false; });
+    container.addEventListener('wheel', (e) => {
+      controls.enableZoom = engaged || e.ctrlKey || e.metaKey || Boolean(document.fullscreenElement);
+    }, { capture: true, passive: true });
+  }
   // OrbitControls sets touch-action: none, so drags rotate in any direction and pinch zooms
   // the model. If the page took vertical swipes instead, Safari would cancel a rotation
   // partway through as soon as a drag drifted up or down.

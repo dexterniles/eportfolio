@@ -1,18 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import SectionIcon from './SectionIcon.astro';
 import { projectHref, type Project } from '../lib/projects';
 
 interface Props {
   project: Project;
-  category?: string;
-  compact?: boolean;
-  headingLevel?: 'h3' | 'h4';
+  headingLevel?: 'h2' | 'h3';
 }
-const { project, category, compact = false, headingLevel = 'h3' } = Astro.props;
-const Heading = headingLevel;
+const { project, headingLevel: Heading = 'h3' } = Astro.props;
 const d = project.data;
-const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.files.length === 1 ? "" : "s"}`, d.pdf && 'PDF', d.gallery.length > 0 && `${d.gallery.length} img`].filter(Boolean);
 ---
 
 <a
@@ -20,33 +15,11 @@ const badges = [d.model && '3D', d.code && `${d.code.files.length} file${d.code.
   class="group flex h-full flex-col overflow-hidden rounded-md border-2 border-line bg-surface transition hover:-translate-y-1 hover:border-accent hover:shadow-[6px_6px_0_var(--accent)]"
 >
   <div class="aspect-[3/2] overflow-hidden border-b border-line bg-paper">
-    {
-      d.cover ? (
-        <Image
-          src={d.cover}
-          alt={d.coverAlt ?? ''}
-          width={640}
-          class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      ) : (
-        <div class="grid h-full place-items-center text-accent/70">
-          <SectionIcon section={d.section} class="w-1/2 transition duration-500 group-hover:scale-110" />
-        </div>
-      )
-    }
+    <Image src={d.cover} alt={d.coverAlt} width={760} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
   </div>
-  <div class={`flex flex-1 flex-col ${compact ? 'p-3.5' : 'p-5'}`}>
-    {category && <p class="label mb-1.5 text-accent">{category}</p>}
-    <Heading class={`${compact ? 'text-base' : 'text-lg'} font-semibold leading-snug group-hover:text-accent`}>{d.title}</Heading>
-    <p class={`mt-2 text-muted ${compact ? 'line-clamp-2 text-xs' : 'line-clamp-3 text-sm'}`}>{d.summary}</p>
-    {
-      badges.length > 0 && (
-        <ul class={`mt-auto flex flex-wrap gap-2 ${compact ? 'pt-3' : 'pt-4'}`} aria-label="Includes">
-          {badges.map((b) => (
-            <li class="rounded border border-accent/50 px-2 py-0.5 font-mono text-[0.7rem] text-accent">{b}</li>
-          ))}
-        </ul>
-      )
-    }
+  <div class="flex-1 p-5">
+    <p class="label text-accent">{d.kind}</p>
+    <Heading class="mt-1.5 text-xl font-semibold leading-snug group-hover:text-accent">{d.title}</Heading>
+    <p class="mt-2 text-muted">{d.summary}</p>
   </div>
 </a>

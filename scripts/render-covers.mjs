@@ -20,21 +20,24 @@ const W = 1200, H = 800;
 const force = process.argv.includes('--force');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--')).map((a) => a.toLowerCase());
 
-// Every project with a model or a drawing PDF, and where its cover goes.
+// Every project or catalog part with a model, and every drawing sheet, and where its cover goes.
 const projects = [];
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).forEach((e) => {
     const path = join(dir, e.name);
     if (e.isDirectory()) return walk(path);
     if (!/\.mdx?$/.test(e.name)) return;
-    const { model, pdf, cover, explode, view } = parse(readFileSync(path, 'utf8').split(/^---\s*$/m)[1] ?? '') ?? {};
+    const { model, cover, explode, view, sheets = [] } = parse(readFileSync(path, 'utf8').split(/^---\s*$/m)[1] ?? '') ?? {};
     const name = basename(path).replace(/\.mdx?$/, '');
-    if (!model && !pdf) return;
     if (only.length && !only.includes(name.toLowerCase())) return;
-    const out = resolve(dirname(path), cover ?? `./images/${name}.png`);
-    projects.push({ name, path, model, pdf, explode, view, out, coverSet: Boolean(cover) });
+    if (model) {
+      const out = resolve(dirname(path), cover ?? `./images/${name}.png`);
+      projects.push({ name, path, model, explode, view, out, coverSet: Boolean(cover) });
+    }
+    for (const s of sheets) projects.push({ name, path, pdf: s.pdf, out: resolve(dirname(path), s.image), coverSet: true });
   });
 walk('src/content/projects');
+walk('src/content/catalog');
 
 const todo = projects.filter((p) => force || !existsSync(p.out));
 if (!todo.length) {
