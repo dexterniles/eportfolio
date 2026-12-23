@@ -4,7 +4,7 @@ export const site = {
   program: 'Mechanical Engineering Student · QC Technician',
   tagline:
     'I test and inspect AV equipment at Rentex, and design parts and assemblies in SolidWorks.',
-  email: 'dexterniles@icloud.com',
+  email: 'dexter.niles5@gmail.com',
   linkedin: 'https://www.linkedin.com/in/dexterniles',
   // Public repo for this site; used for "View on GitHub" links on code and practice parts.
   github: 'https://github.com/dexterniles/eportfolio',
