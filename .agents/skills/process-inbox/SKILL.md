@@ -16,18 +16,17 @@ and rendered card covers. For manual commands and front-matter details, consult
 
 1. **Inspect `inbox/`**:
    List non-`.gitkeep` files across `inbox/models/`, `inbox/drawings/`,
-   `inbox/code/`, `inbox/images/`, and `inbox/documents/`. If the target course,
-   section, or `group:` isn't obvious from file names or part numbers, ask the
-   user before guessing.
+   `inbox/code/`, `inbox/images/`, and `inbox/documents/`. If it isn't obvious whether an
+   item is a project (own page) or a catalog item, or which `set:` it belongs
+   to, ask the user before guessing.
 
 2. **Check naming & structure**:
    - Look up CAD111 part numbers in
      [src/data/part-numbers.ts](../../../src/data/part-numbers.ts) and title
-     pages as `<PART> · <Official Name>` (e.g., `A1003 · Pinion Shaft`).
-   - Never create a standalone page for `A1001` (instructor-supplied arbor
+     catalog items as `<PART> · <Official Name>` (e.g., `A1003 · Pinion Shaft`).
+   - Never create an entry for `A1001` (instructor-supplied arbor
      press frame); list it in the assembly's `labels:` if needed.
-   - Verify `section` and `group` slugs against
-     [src/data/courses.ts](../../../src/data/courses.ts).
+   - Verify `set:` slugs against [src/data/sets.ts](../../../src/data/sets.ts).
 
 3. **Convert and place assets**:
    - **Single CAD parts (`.stl` / `.glb`)**: Keep source exports in `cad/`.
@@ -37,15 +36,16 @@ and rendered card covers. For manual commands and front-matter details, consult
      AP214 files with `npm.cmd run step2glb -- <in.step> public/models/<slug>.glb`
      (add `--split public/models --skip A1001` when generating new designed
      parts). Configure `view:`, `explode:`, and `labels:` in front matter.
-   - **Drawings (`.pdf`)**: Move to `public/drawings/<slug>.pdf` and cross-link
-     with any matching model or assembly page.
+   - **Drawings (`.pdf`)**: Move to `public/drawings/<slug>.pdf` and add
+     it to the matching project's `sheets:`.
    - **Code projects**: Strip build artifacts (`.o`, binaries, `.git/`) and
      place clean sources under `public/code/<course>/<slug>/`.
    - **Images / Documents**: Place project images in an `images/` folder beside
      their Markdown file with descriptive `coverAlt` / `alt` text. Only copy
      documents into `public/` if they are meant to be published.
 
-4. **Create or update Markdown pages**:
+4. **Create or update Markdown files** (`src/content/projects/` or
+   `src/content/catalog/`):
    Use [templates/project.md](../../../templates/project.md) as the starting
    shape. Remove all HTML comments (`<!-- ... -->`) from the body; put
    write-up reminders in `# Write-up still to add: ...` comments inside the

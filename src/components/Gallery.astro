@@ -16,17 +16,17 @@ const { images } = Astro.props;
           <button
             type="button"
             data-open={i}
-            class="group block w-full overflow-hidden rounded-md border border-line bg-surface transition hover:border-accent"
+            class="group block w-full overflow-hidden rounded-xl bg-panel"
             aria-label={`View larger: ${img.alt}`}
           >
-            <Image src={img.src} alt={img.alt} width={480} class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" />
+            <Image src={img.src} alt={img.alt} width={480} class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
           </button>
         </li>
       ))
     }
   </ul>
 
-  <dialog closedby="any" aria-label="Image gallery" class="m-auto max-h-[92dvh] w-[min(92vw,1100px)] rounded-md border border-line bg-surface p-0 text-ink backdrop:bg-black/70">
+  <dialog closedby="any" aria-label="Image gallery" class="m-auto max-h-[92dvh] w-[min(92vw,1100px)] rounded-2xl bg-surface p-0 text-ink backdrop:bg-black/70">
     {
       images.map((img, i) => (
         <figure data-slide={i} hidden>
@@ -53,10 +53,9 @@ const { images } = Astro.props;
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 0.375rem;
+    border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
-    font-family: var(--font-mono);
   }
   .lb-btn:hover {
     color: var(--accent);

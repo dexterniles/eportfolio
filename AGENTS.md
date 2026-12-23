@@ -14,9 +14,9 @@ Restart the dev server after adding new content files or collections; it doesn't
 - Read [README.md](README.md) for the repo layout and commands, and [docs/adding-work.md](docs/adding-work.md) +
   [inbox/README.md](inbox/README.md) (or the `process-inbox` skill) before processing new work.
 - [docs/improvements.md](docs/improvements.md) is the tracking list: check items off and add a dated note when something ships.
-- CAD111 part names come from [src/data/part-numbers.ts](src/data/part-numbers.ts): use them in page titles
+- CAD111 part names come from [src/data/part-numbers.ts](src/data/part-numbers.ts): use them in catalog titles
   (`A1003 · Pinion Shaft`) instead of guessing. `A1001` (arbor press frame) was supplied by the instructor and never
-  gets its own page.
+  gets its own entry.
 - `npm run covers` uses the dev server and Playwright's Chromium (`npx playwright install chromium` on a new machine,
   and again after Playwright updates).
 - Check library APIs against current docs with Context7 (`resolve-library-id`, then `query-docs`) rather than memory:
@@ -24,7 +24,7 @@ Restart the dev server after adding new content files or collections; it doesn't
   (`/tailwindlabs/tailwindcss.com`), Vercel (`/websites/vercel`).
 - Windows shell notes: in PowerShell, invoke `npm.cmd` / `npx.cmd` if script execution policy blocks `.ps1` shims, and
   set `ASTRO_TELEMETRY_DISABLED=1` in sandboxed environments so Astro telemetry doesn't write to `AppData`. In Git Bash,
-  set `MSYS_NO_PATHCONV=1` when passing URL paths like `/portfolio` as command arguments.
+  set `MSYS_NO_PATHCONV=1` when passing URL paths like `/projects` as command arguments.
 
 ## Documentation
 

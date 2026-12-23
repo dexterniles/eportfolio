@@ -1,6 +1,23 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/portfolio", "destination": "/projects", "permanent": true },
+    { "source": "/coursework", "destination": "/#coursework", "permanent": true },
+    { "source": "/cad111/assemblies/a1000", "destination": "/projects/arbor-press", "permanent": true },
+    { "source": "/cad111/models/:part(a\\d+)", "destination": "/projects/arbor-press", "permanent": true },
+    { "source": "/cad111/assemblies/c1000", "destination": "/projects/c-clamp", "permanent": true },
+    { "source": "/cad111/drawings/c1000-drawing", "destination": "/projects/c-clamp", "permanent": true },
+    { "source": "/cad111/models/:part(c\\d+)", "destination": "/projects/c-clamp", "permanent": true },
+    { "source": "/cad111/models/light-switch-cover", "destination": "/projects/light-switch-cover", "permanent": true },
+    { "source": "/cad111/models/oven-rack", "destination": "/projects/oven-rack", "permanent": true },
+    { "source": "/cad111/templates/:sheet", "destination": "/projects/drawing-templates", "permanent": true },
+    { "source": "/cis158/final-project/rental-tracker", "destination": "/projects/rental-tracker", "permanent": true },
+    { "source": "/cad111/:path*", "destination": "/#coursework", "permanent": true },
+    { "source": "/cis158/:path*", "destination": "/#coursework", "permanent": true },
+    { "source": "/:course(eng215|mth215|phy211|mth214|chm113)", "destination": "/#coursework", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -16,15 +33,21 @@
     },
     {
       "source": "/resume.pdf",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
     },
     {
       "source": "/models/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
     },
     {
       "source": "/drawings/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
     }
   ]
 }

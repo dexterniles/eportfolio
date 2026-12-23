@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../lib/projects';
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="CAD assemblies, parts, drawings, and C software by Dexter Niles.">
+  <header class="pt-14 pb-10">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Projects</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">
+      CAD, drawings, and software. The CAD projects open in a 3D viewer you can rotate and take apart.
+    </p>
+  </header>
+  <ul class="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    {projects.map((p) => <li><ProjectCard project={p} headingLevel="h2" /></li>)}
+  </ul>
+</Base>

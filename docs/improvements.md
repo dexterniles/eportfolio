@@ -4,45 +4,27 @@ What's still to do on the site. Check items off as they ship, with a dated note;
 are cleared out from time to time (the last cleanup was Nov 23 2026). What was done and why is in
 the Git history (`git log`).
 
-## Coursework & CAD111 polish
-
-- [x] **Restructure Home, Portfolio, and Course pages for employers** *(Dec 1, 2026)*: Home now features
-      `A1000` in the hero + Résumé button + 4 discipline flagship cards; Portfolio curates 11 projects across 4
-      categories; CAD111/CIS158 put assemblies, drawings, and final project first, compact sub-assembly parts,
-      and move outcomes & competencies to the bottom of the course page.
-- [x] **Syllabi outcomes for remaining courses** *(Dec 1, 2026)*: Extracted course outcomes and Gen. Ed.
-      competencies from all seven Bristol syllabi into `src/data/courses.ts` (rendered at the bottom of
-      each course page).
-- [ ] **Waiting on exports:** the metric drawing template, and other special models
-      (configurations, design tables).
-- [ ] **Template fixes in SolidWorks** (from the Nov 23 upload), then re-export the PDFs to the inbox:
-  - The B template's revision table is empty and its REV box is blank; the A template has
-    revision A (11/8/2026).
-  - The A template's revision A row has no description (e.g. "Initial release").
-  - Optional: the tolerance note says "ANSI Y14.5"; the current name is ASME Y14.5.
-- [ ] **Drawings (later, Dexter's call):** CAD111-0002 to -0004. On the existing drawings, the
-      SolidWorks fixes: re-save them on the new IPS template (it already has a revision table and
-      spells "MATERIAL" right; the current sheets say "MATERAIL"), all-caps text, a section or detail
-      view on CAD111-0001, and balloons on the C1000 exploded view.
-
-## Content
-
-- [ ] **Write-ups for 33 project pages.** Each has a `# Write-up still to add: …` line in its front
-      matter: 29 CAD111 models, both assemblies, and both templates. Most CAD111 pages are a viewer
-      and a spec table, which is the main reason they feel thinner than the CIS158 pages.
-
 ## Site
 
-- [ ] **One layout for every project page.** Title, main media (3D model, drawing, or terminal),
-      a facts box (the CAD spec table, or a CIS158 project's language, files, and unit), then the
-      write-up under the same headings (Overview · How I built it · What I learned), then
-      attachments. From the Nov 23 review; keep the current look.
-- [ ] **Matching card covers.** Put CIS158's terminal covers on the same panel as the CAD renders,
-      so cards on the two course pages look like a set.
-- [x] **Per-project share previews** *(Dec 3, 2026)*: `Base.astro` now uses each project's `cover` image
-      (and `coverAlt`) for its `og:image` meta tags, falling back to `/og.png` elsewhere.
-- [ ] **Multi-sheet drawings on iPhone.** Embedded PDFs show only page 1 on iPhone. Fine for
-      one-sheet drawings; switch to a page-by-page image view if a multi-sheet drawing is added.
+- [x] **Projects-first restructure** *(Dec 23, 2026)*: 54 pages down to 10 (Home, Projects, About, Coursework, and six
+      project pages), with redirects from the old addresses.
+- [x] **Gallery theme** *(Dec 23, 2026)*: replaced the blueprint look (grid paper, mono labels, crop marks) with white
+      pages, one panel color, Figtree, and one accent. Contact moved to the footer of every page. Coursework is now a
+      section on Home for CAD111 and CIS158 only; the practice parts and small C programs came off the site, but their
+      source is still in `cad/` and `public/code/`.
+- [x] **Résumé** *(Dec 23, 2026)*: new PDF, with the About page updated to match (CompuCraft, unit volumes, the
+      Flask network tool, IT and AV skills).
+- [ ] **New project pages:** DR-Z400S conversion and ESP32 instrument display. Waiting on photos and notes; both are
+      on Home and About as text for now.
+
+## Drawings (fixes in SolidWorks, then re-export the PDFs to the inbox)
+
+- [ ] **C1000 assembly drawing** (on the C-clamp page): "MATERAIL" should be "MATERIAL", and the exploded view needs balloons.
+- [ ] **CAD111-0001 block drawing** (not on the site until fixed): same spelling fix; add a section or detail view.
+- [ ] **Pressure plate drawing** (not on the site until fixed): the title block says inches but the part is in mm, and it
+      has a company-name placeholder and blank tolerances.
+- [ ] **Templates:** the B template's revision table and REV box are empty, the A template's revision A has no
+      description, and the tolerance note could say ASME Y14.5 instead of ANSI.
 
 ## Tabled
 

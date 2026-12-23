@@ -1,21 +1,15 @@
 // Everything personal about the site lives here. Edit freely.
 export const site = {
   name: 'Dexter Niles',
-  program: 'Engineering Transfer Path to UMass Dartmouth — Mechanical Engineering',
-  school: 'Bristol Community College',
-  tagline:
-    'Engineering student at Bristol Community College, learning to turn ideas into parts, assemblies, and drawings.',
+  program: 'Mechanical Engineering Student · QC Technician',
   intro:
-    "Welcome to my e-Portfolio. I'm in the Engineering Transfer Program with a focus on Mechanical Engineering. This site collects my CAD models, engineering drawings, and coursework, so employers and transfer schools can see what I can design, how I document it, and how I'm growing along the way.",
-  skills: ['SolidWorks', 'Fusion 360', 'C', 'Linux', 'Git', 'Vim'],
-  emails: [
-    { label: 'Personal', address: 'dexterniles@icloud.com' },
-    { label: 'School', address: 'dniles11@bristolcc.edu' },
-  ],
+    'Mechanical engineering student and QC technician. I test and inspect AV equipment at Rentex, and design parts and assemblies in SolidWorks.',
+  tagline:
+    'I test and inspect AV equipment at Rentex, and design parts and assemblies in SolidWorks.',
+  email: 'dexter.niles5@gmail.com',
+  githubProfile: 'https://github.com/dexterniles',
   linkedin: 'https://www.linkedin.com/in/dexterniles',
-  // Public repo for this site; used for "View on GitHub" links on code projects.
+  // Public repo for this site; used for "View on GitHub" links on code and practice parts.
   github: 'https://github.com/dexterniles/eportfolio',
-  // Drop a PDF in /public (e.g. /public/resume.pdf) and set this to '/resume.pdf'.
-  // Leave as null to hide the résumé link everywhere.
-  resume: '/resume.pdf' as string | null,
+  resume: '/resume.pdf', // the PDF in /public
 };

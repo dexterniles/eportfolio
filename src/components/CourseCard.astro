@@ -1,35 +1,42 @@
 ---
 import type { Course } from '../data/courses';
+import { githubHref } from '../lib/projects';
 
 interface Props {
   course: Course;
-  count: number;
-  activeSections: string[]; // section slugs that have at least one project
 }
-const { course, count, activeSections } = Astro.props;
-const sections = course.sections.filter((s) => activeSections.includes(s.slug));
+const { course } = Astro.props;
+const h4 = 'mb-2 font-semibold';
 ---
 
-<a
-  href={`/${course.slug}`}
-  class="group relative flex h-full flex-col rounded-md border-2 border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-accent hover:shadow-[6px_6px_0_var(--accent)]"
->
-  <div class="flex items-start justify-between gap-4">
-    <span class="font-mono text-2xl font-bold text-accent">{course.code}</span>
-    <span class="label rounded border border-line px-2 py-1">{course.software}</span>
-  </div>
-  <h3 class="mt-3 text-xl font-semibold">{course.title}</h3>
-  <p class="label mt-1">{course.term} · {course.status}</p>
-  <p class="mt-2 text-muted">{course.summary}</p>
-  {
-    sections.length > 0 && (
-      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Sections">
-        {sections.map((s) => <li class="label rounded-full border border-dashed border-line px-2.5 py-1">{s.title}</li>)}
+<div class="h-full rounded-2xl bg-surface p-6 sm:p-8">
+  <h3 class="text-xl font-semibold leading-snug tracking-tight">{course.title}</h3>
+  <p class="mt-1 text-muted">{course.code}, {course.term}</p>
+  <div class="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div>
+      <h4 class={h4}>Topics</h4>
+      <ul class="space-y-1 text-muted">
+        {course.topics.map((t) => <li>{t}</li>)}
       </ul>
-    )
-  }
-  <div class="mt-auto flex items-center justify-between pt-6">
-    <span class="label">{count > 0 ? `${count} project${count === 1 ? '' : 's'}` : 'Projects coming soon'}</span>
-    <span class="font-mono text-sm text-accent transition group-hover:translate-x-1" aria-hidden="true">Open →</span>
+    </div>
+    <div>
+      <h4 class={h4}>Major projects</h4>
+      <ul class="space-y-1">
+        {
+          course.projects.map((p) => (
+            <li>
+              <a
+                href={p.href ?? githubHref(p.source!)}
+                {...(p.source && { target: '_blank', rel: 'noopener' })}
+                class="text-link"
+              >
+                {p.title}
+                {p.source && <span class="sr-only">(opens on GitHub in a new tab)</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
-</a>
+</div>

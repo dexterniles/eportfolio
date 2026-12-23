@@ -1,6 +1,6 @@
 # Dexter Niles · e-Portfolio
 
-Personal engineering e-Portfolio for my coursework at Bristol Community College (Engineering Transfer Program, Mechanical Engineering focus). Built with [Astro](https://astro.build) and Tailwind CSS, with a custom [three.js](https://threejs.org) viewer that shows CAD models with SolidWorks-style edge lines. Hosted on Vercel at [dexterniles.vercel.app](https://dexterniles.vercel.app); every push to `master` deploys.
+My engineering portfolio: CAD projects, C software, and experience, written for employers. Built with [Astro](https://astro.build) and Tailwind CSS, with a custom [three.js](https://threejs.org) viewer that shows CAD models with SolidWorks-style edge lines. Hosted on Vercel at [dexterniles.vercel.app](https://dexterniles.vercel.app); every push to `master` deploys.
 
 ## Commands
 
@@ -19,10 +19,12 @@ Personal engineering e-Portfolio for my coursework at Bristol Community College 
 
 | What | Where |
 | --- | --- |
-| Projects (one Markdown file each) | `src/content/projects/<course>/<section>/` |
-| Portfolio page groups and narratives | `src/content/showcase/` |
-| Courses and their sections | `src/data/courses.ts` |
-| Competencies and course outcomes | `src/data/competencies.ts` |
+| Projects (one Markdown file and page each) | `src/content/projects/` |
+| Individual parts of the assemblies (no page) | `src/content/catalog/` |
+| Groups of catalog items | `src/data/sets.ts` |
+| Jobs, builds, skills, education | `src/data/experience.ts` |
+| Coursework section on Home (CAD111 and CIS158) | `src/data/courses.ts` |
+| Redirects from old addresses | `vercel.json` |
 | Official CAD111 part numbers and names | `src/data/part-numbers.ts` |
 | Name, intro, contact info | `src/site.config.ts` |
 | 3D models / drawing PDFs | `public/models/` / `public/drawings/` |

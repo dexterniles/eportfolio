@@ -2,41 +2,32 @@
 // Interactive 3D viewer for .glb files in /public, with SolidWorks-style edge lines.
 // three.js loads only on pages that use it (see src/lib/load-cad-viewers.ts).
 // Assemblies (multi-part .glb from `npm run step2glb`) also get an Explode/Collapse button
-// and a color key that names each part and links to its page.
-import { getCollection } from 'astro:content';
+// and a color key that names each part.
 import { partName } from '../data/part-numbers';
 import { readGlbParts } from '../lib/glb-parts';
-import { projectHref } from '../lib/projects';
 
 interface Props {
   src: string;
   alt: string;
   explode?: Record<string, number[]>; // per-part explode offsets (see CadViewerOptions.explode)
-  labels?: Record<string, string>; // names for parts without a project page of their own
+  labels?: Record<string, string>; // names for parts not in src/data/part-numbers.ts
   view?: { theta?: number; phi?: number }; // starting camera angle, degrees
 }
 const { src, alt, explode, labels = {}, view } = Astro.props;
 
-// Color key: each part number, linked to its project page when there is one ("A1005 · …"), or to
-// McMaster-Carr for purchased hardware. Named by that page's title, else `labels`, else the official
-// part number list (src/data/part-numbers.ts), else the CAD file's description or supplier number.
+// Color key: each part number, linked to McMaster-Carr for purchased hardware. Named by `labels`, else
+// the official part number list (src/data/part-numbers.ts), else the CAD file's description.
 const parts = readGlbParts(src);
-const projects = parts.length ? await getCollection('projects') : [];
-const key = parts.map((p) => {
-  const page = projects.find((q) => q.data.title.toUpperCase().startsWith(`${p.part} ·`));
-  const supplier = p.vendor && `McMaster-Carr ${p.vendor}`;
-  return {
-    ...p,
-    name: page?.data.title.split(' · ').slice(1).join(' · ') ?? labels[p.part] ?? partName(p.part) ?? p.label ?? supplier ?? '',
-    href: page ? projectHref(page) : p.vendor ? `https://www.mcmaster.com/${p.vendor}` : undefined,
-    external: !page && Boolean(p.vendor),
-  };
-});
+const key = parts.map((p) => ({
+  ...p,
+  name: labels[p.part] ?? partName(p.part) ?? p.label ?? (p.vendor ? `McMaster-Carr ${p.vendor}` : ''),
+  href: p.vendor ? `https://www.mcmaster.com/${p.vendor}` : undefined,
+}));
 const placedCount = parts.reduce((n, p) => n + p.count, 0);
 ---
 
-<figure class="model-frame crop-marks">
-  <div data-stage class="relative overflow-hidden rounded-md border border-line bg-surface/60">
+<figure class="model-frame">
+  <div data-stage class="relative overflow-hidden rounded-2xl bg-tile">
     <div
       class="cad-viewer"
       data-cad-viewer
@@ -52,19 +43,20 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
       <div class="pointer-events-none absolute inset-x-0 top-0 h-0.5 transition-opacity">
         <div data-progress class="h-full w-0 bg-accent transition-[width]"></div>
       </div>
-      <p data-error class="pointer-events-none hidden h-full place-items-center p-6 text-center font-mono text-sm text-muted">
-        3D preview couldn't load here — use Download .glb below.
+      <p data-error class="pointer-events-none hidden h-full place-items-center p-6 text-center text-sm text-muted">
+        3D preview couldn't load here. Use Download .glb below.
       </p>
     </div>
 
     <div class="absolute right-3 top-3 flex gap-2">
       {
         parts.length > 0 && (
-          <button type="button" data-explode-toggle class="mv-btn" aria-label="Explode parts" aria-pressed="false">
+          <button type="button" data-explode-toggle class="mv-btn mv-btn-text">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 9h6v6H9z" />
               <path d="M3 3l3 3M21 3l-3 3M3 21l3-3M21 21l-3-3" stroke-linecap="round" />
             </svg>
+            <span data-explode-label>Explode</span>
           </button>
         )
       }
@@ -82,40 +74,41 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
       </button>
     </div>
   </div>
-  <figcaption class="mt-3 flex flex-wrap justify-between gap-2 font-mono text-xs text-muted">
+  <figcaption class="mt-3 flex flex-wrap justify-between gap-2 text-sm text-muted">
     <span id="viewer-keys">
-      Drag to rotate · scroll or pinch to zoom · right-drag to pan · arrow keys rotate{parts.length > 0 && ' · E explodes'}
+      Drag to rotate. Click, then scroll to zoom. Arrow keys also rotate.
     </span>
     <a href={src} download data-astro-prefetch="false" class="text-accent hover:underline">Download .glb</a>
   </figcaption>
   {
     key.length > 0 && (
-      <div class="mt-4 rounded-md border border-line bg-surface">
-        <p class="label border-b border-line px-4 py-2.5">
-          Parts · {key.length} part numbers, {placedCount} pieces · hover to highlight
+      <div class="mt-6 rounded-2xl bg-panel py-2">
+        <p class="px-5 pt-3 pb-2 font-semibold">
+          {key.length} part numbers, {placedCount} pieces <span class="label font-normal">(point at one to highlight it)</span>
         </p>
-        <ul class="grid grid-cols-1 py-1 sm:grid-cols-2" data-part-key>
+        <ul class="grid grid-cols-1 pb-2 sm:grid-cols-2" data-part-key>
           {key.map((p) => {
             const row = (
               <>
-                <span class="size-3.5 shrink-0 rounded-sm border border-ink/20" style={`background:${p.color}`} aria-hidden="true" />
-                <span class="font-mono text-sm font-semibold">{p.part}</span>
+                <span class="size-3.5 shrink-0 rounded-full border border-ink/20" style={`background:${p.color}`} aria-hidden="true" />
+                <span class="text-sm font-semibold tabular-nums">{p.part}</span>
                 <span class="min-w-0 truncate text-sm text-muted" title={p.name}>{p.name}</span>
-                <span class="ml-auto shrink-0 font-mono text-xs text-muted">×{p.count}</span>
+                <span class="ml-auto shrink-0 text-sm text-muted">×{p.count}</span>
               </>
             );
-            const cls = 'flex items-center gap-3 px-4 py-1.5';
+            const cls = 'flex items-center gap-3 px-5 py-1.5';
             return (
               <li data-part={p.part}>
                 {p.href ? (
                   <a
                     href={p.href}
-                    class={`${cls} transition hover:bg-paper hover:text-accent`}
-                    {...(p.external && { target: '_blank', rel: 'noopener' })}
+                    class={`${cls} transition hover:bg-surface hover:text-accent`}
+                    target="_blank"
+                    rel="noopener"
                   >
                     {row}
                     {/* Appended rather than an aria-label, so the accessible name still contains the visible text (WCAG 2.5.3). */}
-                    {p.external && <span class="sr-only">(opens McMaster-Carr in a new tab)</span>}
+                    <span class="sr-only">(opens McMaster-Carr in a new tab)</span>
                   </a>
                 ) : (
                   <span class={cls} tabindex="0">
@@ -151,13 +144,13 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
     cursor: grabbing;
   }
   .cad-viewer:focus-visible {
-    box-shadow: inset 0 0 0 2px var(--highlight);
+    box-shadow: inset 0 0 0 2px var(--accent);
   }
   .cad-viewer[data-loaded='error'] [data-error] {
     display: grid;
   }
   [data-stage]:fullscreen {
-    background: var(--paper);
+    background: var(--tile);
     border-radius: 0;
   }
   [data-stage]:fullscreen .cad-viewer {
@@ -168,9 +161,9 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 0.375rem;
-    border: 1px solid var(--line);
-    background: var(--surface);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--control);
     color: var(--ink-muted);
     transition: color 0.15s, border-color 0.15s;
   }
@@ -179,13 +172,18 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
     border-color: var(--accent);
   }
   .mv-btn[aria-pressed='false'] {
-    color: var(--highlight);
+    opacity: 0.6;
   }
-  /* Explode is off by default, so it lights up when on rather than when off. */
-  .mv-btn[data-explode-toggle][aria-pressed='false'] {
-    color: var(--ink-muted);
+  .mv-btn-text {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: auto;
+    padding-inline: 0.8rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 600;
   }
-  .mv-btn[data-explode-toggle][aria-pressed='true'] {
+  .mv-btn[data-on='true'] {
     color: var(--accent);
     border-color: var(--accent);
   }
@@ -227,8 +225,8 @@ const placedCount = parts.reduce((n, p) => n + p.count, 0);
       if (!explode) return;
       const on = el.dataset.exploded !== 'true';
       el.dataset.exploded = String(on);
-      explode.setAttribute('aria-pressed', String(on));
-      explode.setAttribute('aria-label', on ? 'Collapse parts' : 'Explode parts');
+      explode.dataset.on = String(on);
+      explode.querySelector('[data-explode-label]')!.textContent = on ? 'Collapse' : 'Explode';
       el.cadViewer?.setExploded(on);
     };
     explode?.addEventListener('click', toggleExplode);

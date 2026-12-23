@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ModelViewer from '../../components/ModelViewer.astro';
+import Gallery from '../../components/Gallery.astro';
+import CodeFiles from '../../components/CodeFiles.astro';
+import PartGrid from '../../components/PartGrid.astro';
+import PdfDrawing from '../../components/PdfDrawing.astro';
+import { getProjects, getSet, projectHref, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const list = await getProjects();
+  // "Next" loops back to the first project, so there's always somewhere to go.
+  return list.map((project, i) => ({ params: { slug: project.id }, props: { project, next: list[(i + 1) % list.length] } }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const parts = d.parts ? await getSet(d.parts) : [];
+const h2 = 'mb-5 text-2xl font-semibold tracking-tight';
+---
+
+<Base title={d.title} description={d.summary} image={d.cover} imageAlt={d.coverAlt}>
+  <nav aria-label="Breadcrumb" class="pt-10 text-sm text-muted">
+    <a href="/projects" class="hover:text-accent">← All projects</a>
+  </nav>
+
+  <header class="py-6">
+    <p class="text-muted">{d.kind}</p>
+    <h1 class="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{d.title}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted">{d.summary}</p>
+  </header>
+
+  {/* Main media: the 3D model, else the cover (drawing sets show their sheets below instead). */}
+  {
+    d.model ? (
+      <ModelViewer src={d.model} alt={d.coverAlt} explode={d.explode} labels={d.labels} view={d.view} />
+    ) : (
+      d.sheets.length === 0 && (
+        <Image src={d.cover} alt={d.coverAlt} width={1400} class="w-full rounded-2xl bg-tile" />
+      )
+    )
+  }
+
+  <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <article class="write-up max-w-3xl [&>h2:first-child]:mt-0">
+      <Content />
+    </article>
+    {
+      d.facts.length > 0 && (
+        <aside aria-label="Project facts" class="h-fit rounded-2xl bg-panel p-6 max-lg:order-first">
+          <dl class="space-y-4">
+            {d.facts.map((f) => (
+              <div>
+                <dt class="label">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      )
+    }
+  </div>
+
+  {d.sheets.map((s) => <div class="mt-14"><PdfDrawing pdf={s.pdf} title={s.title} image={s.image} alt={s.alt} /></div>)}
+
+  {
+    parts.length > 0 && (
+      <section aria-labelledby="parts-title" class="mt-14">
+        <h2 id="parts-title" class={h2}>Parts I modeled</h2>
+        <PartGrid items={parts} />
+      </section>
+    )
+  }
+
+  {
+    d.code && (
+      <section aria-labelledby="source-title" class="mt-14">
+        <h2 id="source-title" class={h2}>Source code</h2>
+        <CodeFiles dir={d.code.dir} files={d.code.files} />
+      </section>
+    )
+  }
+
+  {
+    d.gallery.length > 0 && (
+      <section aria-labelledby="gallery-title" class="mt-14">
+        <h2 id="gallery-title" class={h2}>Photos</h2>
+        <Gallery images={d.gallery} />
+      </section>
+    )
+  }
+
+  <a href={projectHref(next)} class="group mt-20 flex items-center justify-between gap-4 rounded-2xl bg-panel p-6">
+    <span>
+      <span class="label">Next project</span>
+      <span class="block text-xl font-semibold group-hover:text-accent">{next.data.title}</span>
+    </span>
+    <span class="text-xl text-accent transition group-hover:translate-x-1" aria-hidden="true">→</span>
+  </a>
+</Base>

@@ -2,9 +2,8 @@ AV Gear Rental Tracker
 ======================
 
 A small command-line program written in C that tracks an inventory of
-audio/video equipment, who has each piece checked out, and how long it
-has been out. The inventory is saved to a plain text file so it persists
-between runs.
+audio/video equipment and who has each piece checked out. The inventory
+is saved to a plain text file so it persists between runs.
 
 This is a final project for CIS 158 (Intro to Procedural Programming).
 

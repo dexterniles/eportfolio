@@ -51,6 +51,7 @@ export interface CadViewerOptions {
   // part stays put, like a SolidWorks fixed base.
   explode?: Record<string, number[]>;
   exploded?: boolean; // start exploded
+  closeness?: number; // moves the camera in (1.3 = 1.3× larger); check that the model doesn't clip as it turns
   onProgress?: (fraction: number) => void;
 }
 
@@ -228,6 +229,7 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
     swipeScroll: false,
     explode: {},
     exploded: false,
+    closeness: 1,
     // Unset options (undefined) must not overwrite the defaults above.
     ...Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)),
   } as Required<Omit<CadViewerOptions, 'onProgress'>> & Pick<CadViewerOptions, 'onProgress'>;
@@ -276,6 +278,18 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
   controls.dampingFactor = 0.08;
   controls.enableZoom = opts.zoom;
   controls.enablePan = opts.pan;
+  // Scrolling the page past a viewer must not get caught by it, so the wheel zooms only after a
+  // press on the model (until the pointer leaves), with Ctrl/Cmd held (also a trackpad pinch), or
+  // in fullscreen. Runs in the capture phase, before OrbitControls sees the event. When zoom is
+  // off, OrbitControls ignores the wheel and the page scrolls as usual.
+  if (opts.zoom) {
+    let engaged = false;
+    container.addEventListener('pointerdown', () => { engaged = controls.enableZoom = true; }, true);
+    container.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') engaged = false; });
+    container.addEventListener('wheel', (e) => {
+      controls.enableZoom = engaged || e.ctrlKey || e.metaKey || Boolean(document.fullscreenElement);
+    }, { capture: true, passive: true });
+  }
   // OrbitControls sets touch-action: none, so drags rotate in any direction and pinch zooms
   // the model. If the page took vertical swipes instead, Safari would cancel a rotation
   // partway through as soon as a drag drifted up or down.
@@ -335,7 +349,7 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
         distance = Math.max(distance, v.dot(dir) + Math.abs(v.dot(up)) / tanV);
       }
     }
-    return { center: sphere.center, distance };
+    return { center: sphere.center, distance: distance / opts.closeness };
   }
 
   // Up to ~3000 surface points spread across the meshes, in world space, for fitBox.

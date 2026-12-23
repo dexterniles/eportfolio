@@ -14,6 +14,8 @@ const site =
 // https://astro.build/config
 export default defineConfig({
   site,
+  // Page addresses never end in a slash; vercel.json has the matching setting for production.
+  trailingSlash: 'never',
   integrations: [sitemap()],
   // Generate strict SHA-256 CSP meta tags for Astro's inlined scripts and styles.
   security: {
