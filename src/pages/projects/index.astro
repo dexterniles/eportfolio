@@ -6,16 +6,13 @@ const projects = await getProjects();
 ---
 
 <Base title="Projects" description="CAD assemblies, parts, drawings, and C software by Dexter Niles.">
-  <header class="py-12">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-6xl">Projects</h1>
+  <header class="pt-14 pb-10">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Projects</h1>
     <p class="mt-4 max-w-2xl text-lg text-muted">
       CAD, drawings, and software. The CAD projects open in a 3D viewer you can rotate and take apart.
     </p>
   </header>
-  <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p) => <li><ProjectCard project={p} headingLevel="h2" /></li>)}
   </ul>
-  <p class="mt-10 text-muted">
-    Smaller practice parts and C programs are on the <a href="/coursework" class="text-accent underline underline-offset-4">Coursework</a> page.
-  </p>
 </Base>

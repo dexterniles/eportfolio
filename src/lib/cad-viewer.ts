@@ -51,6 +51,7 @@ export interface CadViewerOptions {
   // part stays put, like a SolidWorks fixed base.
   explode?: Record<string, number[]>;
   exploded?: boolean; // start exploded
+  closeness?: number; // moves the camera in (1.3 = 1.3× larger); check that the model doesn't clip as it turns
   onProgress?: (fraction: number) => void;
 }
 
@@ -228,6 +229,7 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
     swipeScroll: false,
     explode: {},
     exploded: false,
+    closeness: 1,
     // Unset options (undefined) must not overwrite the defaults above.
     ...Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)),
   } as Required<Omit<CadViewerOptions, 'onProgress'>> & Pick<CadViewerOptions, 'onProgress'>;
@@ -347,7 +349,7 @@ export function createCadViewer(container: HTMLElement, options: CadViewerOption
         distance = Math.max(distance, v.dot(dir) + Math.abs(v.dot(up)) / tanV);
       }
     }
-    return { center: sphere.center, distance };
+    return { center: sphere.center, distance: distance / opts.closeness };
   }
 
   // Up to ~3000 surface points spread across the meshes, in world space, for fitBox.

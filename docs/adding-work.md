@@ -7,13 +7,16 @@
 There are two kinds of entry:
 
 - **Project** (`src/content/projects/<name>.md`): work worth an employer's click. It gets a page at `/projects/<name>`.
-- **Catalog item** (`src/content/catalog/parts/` or `programs/`): a single part or small program. It has no page. It
-  shows up inside a project, or on the Coursework page with a link to its source on GitHub.
+- **Catalog item** (`src/content/catalog/parts/`): a single part of an assembly. It has no page; it shows up inside its
+  project.
+
+Practice parts and small programs don't go on the site. Keep their source in `cad/` or `public/code/`, and if one is a
+major project for a class, link it from [`src/data/courses.ts`](../src/data/courses.ts).
 
 ## 1. Copy the template
 
 For a project, copy [`templates/project.md`](../templates/project.md) to `src/content/projects/<name>.md`. For a catalog
-item, copy an existing one, such as `src/content/catalog/parts/v1003.md`. Restart the dev server after adding a file.
+item, copy an existing one, such as `src/content/catalog/parts/a1003.md`. Restart the dev server after adding a file.
 
 ## 2. Fill in the front matter
 
@@ -21,7 +24,7 @@ The schema, with a comment on every field, is in [`src/content.config.ts`](../sr
 
 - Keep `summary` to one sentence and the write-up to about 200 words.
 - Every image needs alt text describing it.
-- `order` sets the position. The first four projects are also on Home, and the first one with a `model` spins in its hero.
+- `order` sets the position. The first six projects are on Home: the first one with a `model` spins in the hero, and the next five are in the grid.
 - `draft: true` keeps a project on the dev server only.
 - Catalog items need a `set:` from [`src/data/sets.ts`](../src/data/sets.ts). A project shows a set with `parts: <set>`.
 - Title CAD111 parts with the official name from [`src/data/part-numbers.ts`](../src/data/part-numbers.ts), e.g.

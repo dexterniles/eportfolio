@@ -1,55 +1,30 @@
 // Builds public/og.png, the 1200×630 preview card shown when the site link is shared.
 // Re-run after changing your name or program, or to feature a different model:  npm run og
-import sharp from 'sharp';
+// Uses headless Chromium, like `npm run covers`.
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
 import { site } from '../src/site.config.ts';
 
 // Any transparent cover render works here.
 const FEATURED = 'src/content/projects/images/arbor-press.png';
 
-const W = 1200, H = 630;
-const paper = '#0b1f3f', line = '#6cd0ff', ink = '#e4efff', muted = '#9db4d6', hi = '#ffb454';
-
-// Render area on the right side of the card
-const rx = 600, ry = 120, rw = 540, rh = 360;
-// The DN logo (white/light-blue reverse version) in the top-left corner.
-const logo = await sharp('src/assets/logo/dn-logo-reverse-white.svg', { density: 600 }).resize(76, 76).png().toBuffer();
-
-const render = await sharp(await sharp(FEATURED).trim().toBuffer()).resize(rw, rh, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-
-const grid = [];
-for (let x = 0; x <= W; x += 24) grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${line}" stroke-opacity="${x % 120 ? 0.06 : 0.13}"/>`);
-for (let y = 0; y <= H; y += 24) grid.push(`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${line}" stroke-opacity="${y % 120 ? 0.06 : 0.13}"/>`);
-
+const data = (path, type) => `data:${type};base64,${readFileSync(path).toString('base64')}`;
+const font = data('node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2', 'font/woff2');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const [first, ...rest] = site.name.split(' ');
-const dimY = ry + rh + 30;
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <rect width="100%" height="100%" fill="${paper}"/>
-  ${grid.join('')}
-  <rect x="24" y="24" width="${W - 48}" height="${H - 48}" fill="none" stroke="${line}" stroke-width="2"/>
-  <rect x="32" y="32" width="${W - 64}" height="${H - 64}" fill="none" stroke="${line}" stroke-opacity="0.5"/>
-
-  <!-- FIG. 1 dimension line under the model -->
-  <g stroke="${line}" stroke-width="2">
-    <line x1="${rx + 40}" y1="${dimY - 8}" x2="${rx + 40}" y2="${dimY + 8}"/>
-    <line x1="${rx + rw - 40}" y1="${dimY - 8}" x2="${rx + rw - 40}" y2="${dimY + 8}"/>
-    <line x1="${rx + 40}" y1="${dimY}" x2="${rx + rw / 2 - 40}" y2="${dimY}"/>
-    <line x1="${rx + rw / 2 + 40}" y1="${dimY}" x2="${rx + rw - 40}" y2="${dimY}"/>
-  </g>
-  <text x="${rx + rw / 2}" y="${dimY + 5}" text-anchor="middle" font-family="Menlo, monospace" font-size="15" letter-spacing="3" fill="${line}">FIG. 1</text>
-
-  <text x="96" y="190" font-family="Menlo, monospace" font-size="18" letter-spacing="3" fill="${muted}">MECHANICAL ENGINEERING</text>
-  <text x="92" y="295" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="100" fill="${ink}">${esc(first)}</text>
-  <text x="92" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="100" fill="${line}">${esc(rest.join(' '))}</text>
-  <text x="96" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="${muted}">CAD · Drawings · Software</text>
-
-  <rect x="96" y="490" width="248" height="44" rx="4" fill="none" stroke="${hi}" stroke-width="2"/>
-  <text x="220" y="519" text-anchor="middle" font-family="Menlo, monospace" font-size="16" letter-spacing="2" fill="${hi}">QC TECHNICIAN</text>
-</svg>`;
-
-await sharp(Buffer.from(svg))
-  .composite([{ input: render, left: rx, top: ry }, { input: logo, left: 90, top: 70 }])
-  .png({ compressionLevel: 9 })
-  .toFile('public/og.png');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+await page.setContent(`<!doctype html><style>
+  @font-face { font-family: Figtree; src: url(${font}); font-weight: 300 900; }
+  body { margin: 0; width: 1200px; height: 630px; background: #eef1f1; color: #14201f; font-family: Figtree; position: relative; overflow: hidden; }
+  div { position: absolute; left: 80px; top: 50%; transform: translateY(-50%); width: 500px; }
+  h1 { margin: 0; font-size: 92px; font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+  p { margin: 28px 0 0; font-size: 32px; line-height: 1.35; color: #52605f; }
+  img { position: absolute; right: -150px; top: 15px; height: 600px; }
+</style>
+<div><h1>${esc(site.name)}</h1><p>${site.program.split(' · ').map(esc).join('<br>')}</p></div>
+<img src="${data(FEATURED, 'image/png')}">`);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: 'public/og.png' });
+await browser.close();
 console.log('Wrote public/og.png');

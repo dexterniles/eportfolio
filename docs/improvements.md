@@ -8,6 +8,10 @@ the Git history (`git log`).
 
 - [x] **Projects-first restructure** *(Dec 23, 2026)*: 54 pages down to 10 (Home, Projects, About, Coursework, and six
       project pages), with redirects from the old addresses.
+- [x] **Gallery theme** *(Dec 23, 2026)*: replaced the blueprint look (grid paper, mono labels, crop marks) with white
+      pages, one panel color, Figtree, and one accent. Contact moved to the footer of every page. Coursework is now a
+      section on Home for CAD111 and CIS158 only; the practice parts and small C programs came off the site, but their
+      source is still in `cad/` and `public/code/`.
 - [ ] **New project pages:** DR-Z400S conversion and ESP32 instrument display. Waiting on photos and notes; both are
       on Home and About as text for now.
 

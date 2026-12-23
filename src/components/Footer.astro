@@ -1,36 +1,74 @@
 ---
-// Styled like the title block in the corner of an engineering drawing.
+// The Contact section, at the bottom of every page.
 import { site } from '../site.config';
-import Logo from './Logo.astro';
 
-const cells = [
-  { label: 'Drawn by', value: site.name },
-  { label: 'Focus', value: 'Mechanical Engineering' },
-  { label: 'School', value: 'Bristol CC' },
-  { label: 'Rev', value: String(new Date().getFullYear()) },
+const links = [
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'GitHub', href: site.githubProfile },
+  { label: 'Résumé (PDF)', href: site.resume },
 ];
 ---
 
-<footer class="mt-24 border-t border-line">
-  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-    <div class="flex overflow-hidden rounded-md border-2 border-ink/80 bg-surface">
-      <!-- Logo cell, like the company mark in a drawing's title block -->
-      <div class="grid shrink-0 place-items-center border-r border-line px-4 sm:px-5">
-        <Logo class="size-11 sm:size-12" />
-      </div>
-      <dl class="grid min-w-0 flex-1 grid-cols-2 sm:grid-cols-4">
-        {
-          cells.map((c) => (
-            <div class="min-w-0 border-line px-3 py-3 max-sm:odd:border-r max-sm:[&:nth-child(-n+2)]:border-b sm:border-r sm:px-4 sm:last:border-r-0">
-              <dt class="label">{c.label}</dt>
-              <dd class="mt-1 font-mono text-xs break-words sm:text-sm">{c.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
+<footer id="contact" class="mt-24 bg-band text-band-ink">
+  <div class="mx-auto flex max-w-[75rem] flex-wrap items-end justify-between gap-x-12 gap-y-8 px-4 py-14 sm:px-6 sm:py-16">
+    <div class="min-w-0">
+      <h2 class="font-semibold text-band-muted">Contact</h2>
+      <p class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href={`mailto:${site.email}`} class="band-link break-words text-xl font-medium tracking-tight sm:text-3xl">{site.email}</a>
+        <button
+          type="button"
+          data-copy={site.email}
+          class="rounded-full border border-band-muted/50 px-4 py-1.5 text-sm font-medium transition hover:border-band-ink"
+          aria-label="Copy email address">Copy</button
+        >
+      </p>
+      <p class="sr-only" aria-live="polite" data-copy-status></p>
     </div>
-    <p class="mt-4 text-center font-mono text-xs text-muted">
-      Do not scale drawing
-    </p>
+    <ul class="flex flex-wrap gap-x-7 gap-y-2">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener" data-astro-prefetch="false" class="band-link inline-block py-1">
+              {l.label}
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </footer>
+
+<style>
+  .band-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.15s;
+  }
+  .band-link:hover {
+    text-decoration-color: currentColor;
+  }
+  footer :focus-visible {
+    outline-color: currentColor;
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const status = document.querySelector<HTMLElement>('[data-copy-status]')!;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+    } catch {
+      return; // Clipboard blocked; the address is still visible to copy by hand.
+    }
+    btn.textContent = 'Copied';
+    status.textContent = 'Email address copied';
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      status.textContent = '';
+    }, 1800);
+  });
+</script>

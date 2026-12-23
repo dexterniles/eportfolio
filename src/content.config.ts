@@ -33,8 +33,8 @@ const projects = defineCollection({
     }),
 });
 
-// Catalog: individual parts and small programs. They have no page of their own. They appear inside
-// a project (its `parts:` set) or on the Coursework page, where they link to `source` on GitHub.
+// Catalog: individual parts of an assembly. They have no page of their own; they appear inside a
+// project (its `parts:` set), and link to `source` on GitHub if they have one.
 const catalog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/catalog' }),
   schema: ({ image }) =>

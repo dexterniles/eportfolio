@@ -33,6 +33,7 @@ export function loadCadViewersWhenIdle() {
         swipeScroll: d.swipeScroll === 'true',
         explode: d.explode ? JSON.parse(d.explode) : undefined,
         exploded: d.exploded === 'true',
+        closeness: num(d.closeness),
         onProgress: (p) => {
           if (!bar) return;
           bar.style.width = `${p * 100}%`;

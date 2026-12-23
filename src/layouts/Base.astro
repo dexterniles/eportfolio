@@ -42,8 +42,8 @@ const ogAlt = imageAlt ?? (image ? description : `${site.name}, ${site.program}`
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1f3f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111918" media="(prefers-color-scheme: dark)" />
     <!-- Icons generated from the DN logo by `npm run icons` -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -62,7 +62,7 @@ const ogAlt = imageAlt ?? (image ? description : `${site.name}, ${site.program}`
   </head>
   <body class="flex flex-col antialiased">
     <Header />
-    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6">
+    <main id="main" class="mx-auto w-full max-w-[75rem] flex-1 px-4 sm:px-6">
       <slot />
     </main>
     <Footer />

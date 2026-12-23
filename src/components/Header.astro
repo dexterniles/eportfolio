@@ -5,22 +5,23 @@ import Logo from './Logo.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const under = (base: string) => path === base || path.startsWith(`${base}/`);
-// The narrowest phones drop Contact, which is also at the bottom of Home and About.
+// Phones drop Coursework (a section of Home), and the narrowest also drop Contact (the footer).
 const links = [
   { label: 'Projects', href: '/projects', current: under('/projects') },
-  { label: 'About', href: '/about', current: under('/about') || under('/coursework') },
+  { label: 'Coursework', href: '/#coursework', hide: 'max-[519px]:hidden' },
+  { label: 'About', href: '/about', current: under('/about') },
   { label: 'Résumé', href: site.resume, external: true },
-  { label: 'Contact', href: '/#contact', wideOnly: true },
+  { label: 'Contact', href: '#contact', hide: 'max-[359px]:hidden' },
 ];
 ---
 
-<header id="site-header" class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+<header id="site-header" class="sticky top-0 z-40 bg-paper/90 backdrop-blur">
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink"
     >Skip to content</a
   >
-  <div class="mx-auto flex max-w-6xl items-center justify-between gap-1 px-3 py-3 sm:gap-4 sm:px-6">
+  <div class="mx-auto flex max-w-[75rem] items-center justify-between gap-1 px-3 py-3 sm:gap-4 sm:px-6">
     <a href="/" class="group flex shrink-0 items-center gap-3 [&:hover_.dn-logo]:[--dn-frame:var(--dn-accent)]">
       <Logo class="size-10" />
       <span class="sr-only font-semibold tracking-tight sm:not-sr-only">{site.name}</span>
@@ -29,12 +30,12 @@ const links = [
       <ul class="flex items-center sm:gap-2">
         {
           links.map((l) => (
-            <li class:list={[l.wideOnly && 'max-[359px]:hidden']}>
+            <li class:list={[l.hide]}>
               <a
                 href={l.href}
                 aria-current={l.current ? 'page' : undefined}
                 {...(l.external && { target: '_blank', rel: 'noopener', 'data-astro-prefetch': 'false' })}
-                class="block rounded-md px-1.5 py-3 text-sm font-medium text-muted transition hover:text-accent aria-[current=page]:text-accent aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 sm:px-3 sm:text-base"
+                class="block rounded-md px-1.5 py-3 text-sm font-medium transition hover:text-accent aria-[current=page]:text-accent sm:px-3 sm:text-base"
               >
                 {l.label}
                 {l.external && <span class="sr-only">(opens PDF in a new tab)</span>}

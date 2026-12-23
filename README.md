@@ -20,10 +20,10 @@ My engineering portfolio: CAD projects, C software, and experience, written for 
 | What | Where |
 | --- | --- |
 | Projects (one Markdown file and page each) | `src/content/projects/` |
-| Individual parts and small C programs (no page) | `src/content/catalog/` |
+| Individual parts of the assemblies (no page) | `src/content/catalog/` |
 | Groups of catalog items | `src/data/sets.ts` |
 | Jobs, builds, skills, education | `src/data/experience.ts` |
-| Course list | `src/data/courses.ts` |
+| Coursework section on Home (CAD111 and CIS158) | `src/data/courses.ts` |
 | Redirects from old addresses | `vercel.json` |
 | Official CAD111 part numbers and names | `src/data/part-numbers.ts` |
 | Name, intro, contact info | `src/site.config.ts` |

@@ -1,0 +1,42 @@
+---
+import type { Course } from '../data/courses';
+import { githubHref } from '../lib/projects';
+
+interface Props {
+  course: Course;
+}
+const { course } = Astro.props;
+const h4 = 'mb-2 font-semibold';
+---
+
+<div class="h-full rounded-2xl bg-surface p-6 sm:p-8">
+  <h3 class="text-xl font-semibold leading-snug tracking-tight">{course.title}</h3>
+  <p class="mt-1 text-muted">{course.code}, {course.term}</p>
+  <div class="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div>
+      <h4 class={h4}>Topics</h4>
+      <ul class="space-y-1 text-muted">
+        {course.topics.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h4 class={h4}>Major projects</h4>
+      <ul class="space-y-1">
+        {
+          course.projects.map((p) => (
+            <li>
+              <a
+                href={p.href ?? githubHref(p.source!)}
+                {...(p.source && { target: '_blank', rel: 'noopener' })}
+                class="text-link"
+              >
+                {p.title}
+                {p.source && <span class="sr-only">(opens on GitHub in a new tab)</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>

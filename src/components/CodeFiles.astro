@@ -26,8 +26,8 @@ const uid = dir.replace(/[^a-z0-9]+/gi, '-');
 const githubDir = site.github ? `${site.github}/tree/master/public${dir}` : null;
 ---
 
-<div class="code-files rounded-md border border-line bg-surface" data-code-files>
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-2 pt-2">
+<div class="code-files overflow-hidden rounded-2xl bg-panel" data-code-files>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 pt-2">
     <div role="tablist" aria-label="Source files" class="-mb-px flex gap-1 overflow-x-auto">
       {
         sources.map((s, i) => (
@@ -38,7 +38,7 @@ const githubDir = site.github ? `${site.github}/tree/master/public${dir}` : null
             aria-controls={`${uid}-panel-${i}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
-            class="shrink-0 rounded-t-md border border-transparent px-3 py-2 font-mono text-xs text-muted transition hover:text-accent aria-selected:border-line aria-selected:border-b-surface aria-selected:bg-surface aria-selected:text-accent"
+            class="shrink-0 border-b-2 border-transparent px-3 py-2 font-mono text-[0.8125rem] text-muted transition hover:text-accent aria-selected:border-accent aria-selected:text-ink"
           >
             {s.name}
           </button>
@@ -47,8 +47,8 @@ const githubDir = site.github ? `${site.github}/tree/master/public${dir}` : null
     </div>
     {
       githubDir && (
-        <a href={githubDir} target="_blank" rel="noopener" class="mb-2 mr-2 font-mono text-xs text-accent hover:underline">
-          View folder on GitHub ↗
+        <a href={githubDir} target="_blank" rel="noopener" class="mb-1 mr-2 text-sm text-accent hover:underline">
+          View folder on GitHub
         </a>
       )
     }
@@ -57,9 +57,9 @@ const githubDir = site.github ? `${site.github}/tree/master/public${dir}` : null
   {
     sources.map((s, i) => (
       <div role="tabpanel" id={`${uid}-panel-${i}`} aria-labelledby={`${uid}-tab-${i}`} hidden={i !== 0} tabindex="0">
-        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 font-mono text-xs text-muted">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-2 text-sm text-muted">
           <span>
-            {s.name} · {s.lines} lines
+            {s.lines} lines
           </span>
           <span class="flex gap-4">
             <button type="button" data-copy-code class="text-accent hover:underline">

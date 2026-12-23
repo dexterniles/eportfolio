@@ -23,7 +23,7 @@ const { project, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const parts = d.parts ? await getSet(d.parts) : [];
-const h2 = 'mb-5 text-2xl font-bold tracking-tight';
+const h2 = 'mb-5 text-2xl font-semibold tracking-tight';
 ---
 
 <Base title={d.title} description={d.summary} image={d.cover} imageAlt={d.coverAlt}>
@@ -32,8 +32,8 @@ const h2 = 'mb-5 text-2xl font-bold tracking-tight';
   </nav>
 
   <header class="py-6">
-    <p class="label text-accent">{d.kind}</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{d.title}</h1>
+    <p class="text-muted">{d.kind}</p>
+    <h1 class="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{d.title}</h1>
     <p class="mt-4 max-w-2xl text-lg text-muted">{d.summary}</p>
   </header>
 
@@ -43,25 +43,23 @@ const h2 = 'mb-5 text-2xl font-bold tracking-tight';
       <ModelViewer src={d.model} alt={d.coverAlt} explode={d.explode} labels={d.labels} view={d.view} />
     ) : (
       d.sheets.length === 0 && (
-        <div class="crop-marks">
-          <Image src={d.cover} alt={d.coverAlt} width={1400} class="w-full rounded-md border border-line" />
-        </div>
+        <Image src={d.cover} alt={d.coverAlt} width={1400} class="w-full rounded-2xl bg-tile" />
       )
     )
   }
 
   <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
-    <article class="prose-blueprint max-w-3xl [&>h2:first-child]:mt-0">
+    <article class="write-up max-w-3xl [&>h2:first-child]:mt-0">
       <Content />
     </article>
     {
       d.facts.length > 0 && (
-        <aside aria-label="Project facts" class="h-fit rounded-md border border-line bg-surface p-5 max-lg:order-first">
+        <aside aria-label="Project facts" class="h-fit rounded-2xl bg-panel p-6 max-lg:order-first">
           <dl class="space-y-4">
             {d.facts.map((f) => (
               <div>
                 <dt class="label">{f.label}</dt>
-                <dd class="mt-1">{f.value}</dd>
+                <dd>{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -99,11 +97,11 @@ const h2 = 'mb-5 text-2xl font-bold tracking-tight';
     )
   }
 
-  <a href={projectHref(next)} class="group mt-16 flex items-center justify-between gap-4 rounded-md border border-line bg-surface p-5 transition hover:border-accent">
+  <a href={projectHref(next)} class="group mt-20 flex items-center justify-between gap-4 rounded-2xl bg-panel p-6">
     <span>
       <span class="label">Next project</span>
-      <span class="mt-1 block text-lg font-semibold group-hover:text-accent">{next.data.title}</span>
+      <span class="block text-xl font-semibold group-hover:text-accent">{next.data.title}</span>
     </span>
-    <span class="text-accent" aria-hidden="true">→</span>
+    <span class="text-xl text-accent transition group-hover:translate-x-1" aria-hidden="true">→</span>
   </a>
 </Base>
